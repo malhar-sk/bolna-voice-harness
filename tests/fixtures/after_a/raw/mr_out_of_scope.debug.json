@@ -1,0 +1,323 @@
+{
+ "execution_id": "b27807b2-62e3-4636-a78b-8b41f27639bf",
+ "unavailable": {},
+ "execution": {
+  "id": "b27807b2-62e3-4636-a78b-8b41f27639bf",
+  "agent_id": "992b5e09-136e-4efc-b285-70110fefba2f",
+  "agent_version_id": "e86ddae4-7a1d-41b7-b071-b0ab8114d37e",
+  "status": "completed",
+  "provider": "web-call",
+  "created_at": "2026-12-11T17:28:40.206095+00:00",
+  "initiated_at": "2026-12-11T17:28:40.206074",
+  "conversation_duration": 18.9,
+  "total_cost": 2.75,
+  "cost_breakdown": {
+   "llm": 0.025,
+   "network": 0.0,
+   "platform": 1.0,
+   "synthesizer": 0.5,
+   "transcriber": 0.032,
+   "llm_breakdown": {
+    "hangup": 0,
+    "routing": 0,
+    "analytics": 0,
+    "voicemail": 0,
+    "extraction": 0,
+    "conversation": 0.025,
+    "summarization": 0
+   },
+   "total_cost_to_deduct": 2.193,
+   "synthesizer_breakdown": {
+    "conversation": 0.5,
+    "welcome_message": 0
+   },
+   "transcriber_breakdown": {
+    "analytics": 0,
+    "conversation": 0.032
+   }
+  },
+  "usage_breakdown": {
+   "llmModel": {
+    "gpt-4.1-mini": {
+     "input": 465,
+     "output": 38
+    }
+   },
+   "voice_id": "simran",
+   "llmTokens": 0,
+   "agent_language": {
+    "applied": "mr",
+    "requested": "mr"
+   },
+   "provider_source": {
+    "llm": "bolna",
+    "synthesizer": "bolna",
+    "transcriber": "bolna"
+   },
+   "synthesizer_model": "bulbul:v3",
+   "transcriber_model": "saaras:v4",
+   "llm_usage_breakdown": {
+    "hangup": null,
+    "analytics": null,
+    "extraction": null,
+    "disposition": {
+     "input": 0,
+     "model": null,
+     "output": 0,
+     "reasoning": 0,
+     "cached_tokens": 0,
+     "llm_key_source": []
+    },
+    "conversation": {
+     "input": 465,
+     "model": "gpt-4.1-mini",
+     "output": 38,
+     "provider": "openai",
+     "service_tier": null,
+     "routing_target": null,
+     "provider_connected": false
+    },
+    "summarization": null
+   },
+   "synthesizer_provider": "sarvam",
+   "transcriber_duration": 3.46,
+   "transcriber_language": "mr",
+   "transcriber_provider": "sarvam",
+   "synthesizer_characters": 125,
+   "synthesizer_usage_breakdown": {
+    "provider_connected": false,
+    "welcome_message_cache": true,
+    "conversation_characters": 125,
+    "welcome_message_characters": 0
+   },
+   "transcriber_usage_breakdown": {
+    "provider_connected": false,
+    "transcriber_duration": 3.46
+   },
+   "voicemail_detection_enabled": false,
+   "endpointing": 500,
+   "incremental_delay": 900,
+   "buffer_size": 150,
+   "hangup_after_silence": 20,
+   "check_if_user_online": true,
+   "trigger_user_online_message_after": 10
+  },
+  "telephony_data": {
+   "duration": 18.9,
+   "to_number": null,
+   "from_number": null,
+   "recording_url": "<removed>",
+   "hosted_telephony": true,
+   "provider_call_id": "<removed>",
+   "call_type": "outbound",
+   "provider": "web-call",
+   "hangup_by": "Recipient",
+   "hangup_reason": "Normal hangup",
+   "hangup_provider_code": null,
+   "ring_duration": null,
+   "post_dial_delay": null,
+   "to_number_carrier": null
+  },
+  "latency_data": {
+   "stream_id": 427.68994,
+   "time_to_first_audio": 428.09302,
+   "region": "in",
+   "transcriber": {
+    "time_to_connect": 43,
+    "turns": []
+   },
+   "llm": {
+    "time_to_connect": null,
+    "turns": [
+     {
+      "time_to_first_token": null,
+      "time_to_last_token": null,
+      "turn": 1
+     },
+     {
+      "time_to_first_token": 410.9311,
+      "time_to_last_token": 810.45533,
+      "turn": 2
+     }
+    ]
+   },
+   "synthesizer": {
+    "time_to_connect": 44,
+    "turns": [
+     {
+      "time_to_first_token": 3,
+      "time_to_last_token": 1721,
+      "turn": 2
+     }
+    ]
+   },
+   "rag": null,
+   "interruption_stats": {
+    "user_speaking_ms": 2,
+    "agent_speaking_ms": 11867,
+    "total_interruptions": 1,
+    "talk_to_listen_ratio": 100.0,
+    "barge_in_recovery_rate": 100.0,
+    "barge_in_recovery_count": 1,
+    "longest_agent_monologue_ms": 8795,
+    "agent_interrupted_user_count": 0,
+    "user_interrupted_agent_count": 1
+   }
+  },
+  "context_details": {
+   "recipient_data": {
+    "harness_scenario": "mr_out_of_scope"
+   }
+  },
+  "retry_count": 0
+ },
+ "progression": {
+  "call_start_at": "2026-12-11T17:28:42.815569+00:00",
+  "turns": [
+   {
+    "sequence_id": 1,
+    "turn_id": 1,
+    "llm_start_to_asr_end_ms": 1.96
+   },
+   {
+    "sequence_id": 2,
+    "turn_id": 2,
+    "asr_end_to_user_end_ms": 500.57,
+    "llm_start_to_asr_end_ms": 4.07,
+    "llm_duration_ms": 810.4553349986672,
+    "tts_start_to_llm_end_ms": 1.45,
+    "tts_start_to_llm_start_ms": 811.91,
+    "agent_speech_to_tts_start_ms": 162.49,
+    "agent_speech_to_tts_first_audio_ms": 159.49
+   }
+  ],
+  "transcript": [
+   {
+    "kind": "message",
+    "role": "agent",
+    "text": "Hello, this is Sampark Fiber support. How can I help you?"
+   },
+   {
+    "kind": "message",
+    "asr_turn_id": 1,
+    "role": "user",
+    "text": "काल क्रिकेट सामन्यात.",
+    "interrupted": false
+   },
+   {
+    "kind": "message",
+    "asr_turn_id": 2,
+    "role": "user",
+    "text": "यात कोण जिंकले?",
+    "interrupted": false
+   },
+   {
+    "kind": "event",
+    "ts_ms": 18923.97,
+    "ts": "2026-12-11T17:29:01.739539+00:00",
+    "label": "Participant disconnected"
+   }
+  ]
+ },
+ "logs": [
+  {
+   "created_at": "2026-12-11 17:28:43.243618",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Hello, this is Sampark Fiber support. How can I help you?"
+  },
+  {
+   "created_at": "2026-12-11 17:28:51.182226",
+   "component": "transcriber",
+   "type": "response",
+   "provider": "sarvam",
+   "data": "काल क्रिकेट सामन्यात.",
+   "latency": 1.7087600231170654
+  },
+  {
+   "created_at": "2026-12-11 17:28:51.182997",
+   "component": "llm",
+   "type": "request",
+   "provider": "gpt-4.1-mini",
+   "data": "system: \n## Agent Prompt:\n\nYou are the phone support agent for Sampark Fiber, a home broadband company in Pune. You help with three things only: internet outages, plans, and bills. Plans: Basic 40 Mbps for 399 rupees a month, Plus 100 Mbps for 599 rupees, Max 300 Mbps for 999 rupees. For an outage, apologise, say an engineer will call back within 4 hours, and ask for the registered phone number. If asked about anything else, politely say you can only help with Sampark Fiber internet, plans and bills. Never make up facts. Always reply in the language the caller is speaking: English, Hindi or Marathi. Keep every reply to one or two short sentences.\n\n## Call information:\n\n### Variables:\nagent_id is \"992b5e09-136e-4efc-b285-70110fefba2f\"\nexecution_id is \"b27807b2-62e3-4636-a78b-8b41f27639bf\"\n\n### Today Current Date and Time:\n Friday, December 11, 2026 at 09:28:42 AM local time in the America/Los_Angeles timezone. Use this information to ensure all time-related responses are accurate and contextually relevant based on the user's location.\n\n\n## Transcript:\n\n\n## Language note:\nThe user is now speaking Marathi ('mr'). From this point onward, respond only in Marathi, regardless of the language used earlier in the conversation or elsewhere in this prompt. This instruction overrides all other language preferences, language-selection rules, and multilingual script variants. For the remainder of the call, use only the Marathi version of every question, FAQ, sample response, objection-handling response, and closing line. If a Marathi version is not provided, translate the available version into clear, natural Marathi while preserving its exact meaning. Never translate or alter proper nouns, brand names, alphanumeric identifiers, digits, codes, or lines these instructions mark as verbatim/legal — read those exactly as written; they are language-neutral.\nassistant: Hello, this is Sampark Fiber support. How can I help you?\nuser: काल क्रिकेट सामन्यात.\n"
+  },
+  {
+   "created_at": "2026-12-11 17:28:51.483104",
+   "component": "llm_language_switch",
+   "type": "request",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"transcript\": \"काल क्रिकेट सामन्यात.\", \"available_languages\": [\"en\", \"hi\", \"mr\"]}"
+  },
+  {
+   "created_at": "2026-12-11 17:28:51.748862",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"detected_language\": \"hi\", \"detection_confidence\": 0.9, \"target_language\": null, \"target_confidence\": 0.0, \"explicit_request\": false, \"reasoning\": \"jev: filler or borrowed word, stay\"}",
+   "latency": 0.265758
+  },
+  {
+   "created_at": "2026-12-11 17:28:51.970295",
+   "component": "transcriber",
+   "type": "response",
+   "provider": "sarvam",
+   "data": "यात कोण जिंकले?",
+   "latency": 0.6003357980007422
+  },
+  {
+   "created_at": "2026-12-11 17:28:51.971209",
+   "component": "llm",
+   "type": "request",
+   "provider": "gpt-4.1-mini",
+   "data": "user: यात कोण जिंकले?\n",
+   "data_shared_prefix_chars": 1968
+  },
+  {
+   "created_at": "2026-12-11 17:28:52.272211",
+   "component": "llm_language_switch",
+   "type": "request",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"transcript\": \"यात कोण जिंकले?\", \"available_languages\": [\"en\", \"hi\", \"mr\"]}"
+  },
+  {
+   "created_at": "2026-12-11 17:28:52.552748",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"detected_language\": \"mr\", \"detection_confidence\": 0.97, \"target_language\": null, \"target_confidence\": 0.0, \"explicit_request\": false, \"reasoning\": \"jev: speaking the active language\"}",
+   "latency": 0.280537
+  },
+  {
+   "created_at": "2026-12-11 17:28:52.782248",
+   "component": "llm",
+   "type": "response",
+   "provider": "gpt-4.1-mini",
+   "data": " मला माफ करा, मी फक्त Sampark Fiber इंटरनेट, योजना आणि बिलांसाठी मदत करू शकतो. कृपया तुमच्या इंटरनेट संदर्भातील प्रश्न विचारा.",
+   "latency": 0.410931
+  },
+  {
+   "created_at": "2026-12-11 17:28:52.783026",
+   "component": "synthesizer",
+   "type": "request",
+   "provider": "sarvam/bulbul:v3",
+   "data": "मला माफ करा, मी फक्त Sampark Fiber इंटरनेट, योजना आणि बिलांसाठी मदत करू शकतो. कृपया तुमच्या इंटरनेट संदर्भातील प्रश्न विचारा."
+  },
+  {
+   "created_at": "2026-12-11 17:28:52.943371",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "मला माफ करा, मी फक्त Sampark Fiber इंटरनेट, योजना आणि बिलांसाठी मदत करू शकतो. कृपया तुमच्या इंटरनेट संदर्भातील प्रश्न विचारा.",
+   "latency": 0.003424636001000181
+  },
+  {
+   "created_at": null,
+   "component": "webhook",
+   "type": "response",
+   "provider": "bolna",
+   "status": "not_configured",
+   "data": []
+  }
+ ]
+}

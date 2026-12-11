@@ -52,7 +52,7 @@ def test_recorded_run_findings(run_dir):
     missing = next(f for f in findings(load(run_dir)) if "missing from the stored transcript" in f.title)
     assert missing.scenarios == ["hi_interrupt", "mr_out_of_scope"]
     split = next(f for f in findings(load(run_dir)) if "cut into separate turns" in f.title)
-    assert split.scenarios == ["en_clean", "en_noisy", "mr_noisy"]
+    assert split.scenarios == ["en_clean", "en_noisy", "mr_noisy", "mr_out_of_scope"]
     switch = next(f for f in findings(load(run_dir)) if "switching from English" in f.title)
     assert len(switch.scenarios) == 6 and any("591–629 ms" in e for e in switch.evidence)
     assert fs  # every finding has a title

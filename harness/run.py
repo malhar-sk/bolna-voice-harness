@@ -28,11 +28,11 @@ def estimate(ids: list[str]) -> dict:
     return {"calls": len(ids), "max_minutes": minutes, "max_usd": round(minutes * USD_PER_MIN_HIGH, 2)}
 
 
-def place_calls(agent_id: str, ids: list[str], out: Path, headed: bool = False) -> None:
+def place_calls(agent_id: str, ids: list[str], out: Path, headed: bool = False, start_lang: str | None = None) -> None:
     from playwright.sync_api import sync_playwright
 
     from harness.backend import Handler, serve
-    srv, port = serve(agent_id)
+    srv, port = serve(agent_id, start_lang=start_lang)
     (out / "calls").mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         for sid in ids:
@@ -93,6 +93,8 @@ def main(argv: list[str] | None = None) -> None:
             s.add_argument("--agent-id", required=True)
             s.add_argument("--yes", action="store_true", help="confirm spending credit")
             s.add_argument("--headed", action="store_true")
+            s.add_argument("--start-lang", choices=["agent", "caller"], default="agent",
+                           help="caller: start each call in the scenario's language (agent_data.language)")
             s.add_argument("--out", default=None)
     for name in ("fetch", "report"):
         sub.add_parser(name).add_argument("run_dir")
@@ -110,8 +112,9 @@ def main(argv: list[str] | None = None) -> None:
             sys.exit("Add --yes to place the calls.")
         out = Path(a.out or ROOT / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S"))
         out.mkdir(parents=True, exist_ok=True)
-        (out / "run.json").write_text(json.dumps({"agent_id": a.agent_id, "scenarios": ids, **est}, indent=1))
-        place_calls(a.agent_id, ids, out, a.headed)
+        (out / "run.json").write_text(json.dumps({"agent_id": a.agent_id, "scenarios": ids,
+                                                       "start_lang": a.start_lang, **est}, indent=1))
+        place_calls(a.agent_id, ids, out, a.headed, None if a.start_lang == "agent" else "caller")
         print(f"calls saved in {out}; next: python -m harness.run fetch {out}")
     elif a.cmd == "fetch":
         fetch(Path(a.run_dir))

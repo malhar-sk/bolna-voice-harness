@@ -1,0 +1,93 @@
+{
+ "events": [
+  {
+   "t": 291,
+   "type": "scenario",
+   "id": "mr_clean"
+  },
+  {
+   "t": 373,
+   "type": "state-change",
+   "value": "connecting"
+  },
+  {
+   "t": 596,
+   "type": "getUserMedia",
+   "n": 1
+  },
+  {
+   "t": 597,
+   "type": "media-permission"
+  },
+  {
+   "t": 704,
+   "type": "getUserMedia",
+   "n": 2
+  },
+  {
+   "t": 2730,
+   "type": "state-change",
+   "value": "ringing"
+  },
+  {
+   "t": 2833,
+   "type": "state-change",
+   "value": "active"
+  },
+  {
+   "t": 2833,
+   "type": "call-start"
+  },
+  {
+   "t": 2833,
+   "type": "started",
+   "run_id": "edae9918-acd3-4a34-bb89-472f0d0f13da"
+  },
+  {
+   "t": 14002,
+   "type": "turn-played",
+   "index": 0
+  },
+  {
+   "t": 27582,
+   "type": "turn-played",
+   "index": 1
+  },
+  {
+   "t": 36628,
+   "type": "state-change",
+   "value": "ended"
+  },
+  {
+   "t": 36628,
+   "type": "call-end",
+   "reason": "local-hangup"
+  },
+  {
+   "t": 36629,
+   "type": "stopped-by-harness"
+  }
+ ],
+ "turns": [
+  {
+   "index": 0,
+   "text": "माझे इंटरनेट आज सकाळपासून चालत नाही.",
+   "trigger": "after_agent",
+   "start_ms": 9873,
+   "end_ms": 14002
+  },
+  {
+   "index": 1,
+   "text": "पाचशे रुपयांपेक्षा कमी किमतीचे कोणते प्लॅन आहेत?",
+   "trigger": "after_agent",
+   "start_ms": 23042,
+   "end_ms": 27582
+  }
+ ],
+ "run_id": "edae9918-acd3-4a34-bb89-472f0d0f13da",
+ "done": true,
+ "scenario": "mr_clean",
+ "wall_seconds": 36.9,
+ "console": [],
+ "placed_at": "2026-12-11T17:27:18.870981+00:00"
+}

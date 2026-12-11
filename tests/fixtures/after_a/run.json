@@ -1,0 +1,15 @@
+{
+ "agent_id": "992b5e09-136e-4efc-b285-70110fefba2f",
+ "scenarios": [
+  "hi_clean",
+  "hi_noisy",
+  "mr_clean",
+  "mr_noisy",
+  "hi_interrupt",
+  "mr_out_of_scope"
+ ],
+ "start_lang": "caller",
+ "calls": 6,
+ "max_minutes": 12.0,
+ "max_usd": 0.72
+}

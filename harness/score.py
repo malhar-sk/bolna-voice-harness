@@ -77,6 +77,8 @@ def detect_lang(text: str) -> str:
     toks = _TOK.findall(text)
     mr = sum(t in _MR and t not in _SHARED for t in toks) + sum(bool(_MR_SUFFIX.search(t)) for t in toks if t not in _HI)
     hi = sum(t in _HI and t not in _SHARED for t in toks)
+    if mr == hi:
+        return "unknown"  # e.g. a lone shared word like "कृपया": not enough to tell Hindi from Marathi
     return "mr" if mr > hi else "hi"
 
 
@@ -198,7 +200,8 @@ class CallScore:
     user_msgs: int = 0
     user_texts: list = field(default_factory=list)
     turns_expected: int = 0
-    split_turns: int = 0  # user messages beyond the scripted turns: one spoken turn cut into several
+    split_turns: int = 0  # final ASR segments beyond the scripted turns: one spoken turn cut into several
+    asr_segments: list = field(default_factory=list)  # [(t_s, text)] final transcripts from the debug log
     online_checks: int = 0  # times the agent asked "are you still there?"
     interruptions: dict = field(default_factory=dict)  # latency_data.interruption_stats, as Bolna reports it
     interrupted_flag: bool | None = None
@@ -234,7 +237,8 @@ def score_call(scenario, client: dict, execution: dict, debug: dict) -> CallScor
         if first_user is not None else []
     s.agent_replies = [(m.text, detect_lang(m.text)) for m in replies]
     if replies:
-        s.reply_lang_ok = round(sum(l == scenario.lang for _, l in s.agent_replies) / len(replies), 2)
+        known = [l for _, l in s.agent_replies if l != "unknown"]
+        s.reply_lang_ok = round(sum(l == scenario.lang for l in known) / len(known), 2) if known else None
     s.server_latency = server_turn_latencies(debug)
     s.user_msgs = len(users)
     s.user_texts = [m.text for m in users]
@@ -246,6 +250,10 @@ def score_call(scenario, client: dict, execution: dict, debug: dict) -> CallScor
     s.ends_on_user = bool(convo) and convo[-1].role == "user"
     log = pipeline_log(debug)
     s.switch_events, s.disconnect_s = log["switch"], log["disconnect_s"]
+    # Count splits from the ASR log too: a cut-off first fragment is sometimes not kept in the stored transcript.
+    s.asr_segments = [(t, x) for t, x in log["transcripts"] if x]
+    if scenario.turns:
+        s.split_turns = max(s.split_turns, len(s.asr_segments) - len(scenario.turns))
     stored = [m.text for m in agents]
     for t, text in log["tts"][1:]:  # [0] is the welcome message
         if text and not any(_same_reply(m, text) for m in stored):

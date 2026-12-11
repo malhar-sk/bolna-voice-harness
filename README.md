@@ -8,6 +8,40 @@ root-cause style report: what went wrong, which part of the pipeline most likely
 Built as a one-day exercise to learn how Bolna calls behave from the outside, the way a support
 analyst would look at them: transcripts, execution records, per-turn latency, termination reasons.
 
+## Improvement: start the call in the caller's language
+
+**The problem (measured in the first run):** the agent starts every call in English and switches when the
+caller speaks Hindi or Marathi. The switch cancels the reply that was already being prepared, and the
+caller's first answer arrives about 0.6 s later. Sometimes the first reply comes out in English.
+
+**The change:** one field documented on Bolna's [Web Call SDK page](https://www.bolna.ai/docs/developer-resources/sdks/web-call.md).
+When the backend mints the session, it sends `agent_data: {"language": "hi"}` (or `"mr"`), so the call starts
+in the caller's language. In the harness: `python -m harness.run calls ... --start-lang caller`. Same agent,
+same caller audio, same scenarios.
+
+**Result:** 6 Hindi/Marathi scenarios, 12 calls without the change (two runs) and 12 with it (two runs). Every
+number comes from Bolna's own execution and debug records. Full table: [`COMPARE.md`](COMPARE.md).
+
+| | before (starts in English) | after (starts in caller's language) |
+|---|---|---|
+| calls with a mid-call language switch | 12 of 12 | **0 of 12** |
+| first turn: final transcript → LLM start, median | 595 ms | **2 ms** |
+| first turn: caller stops → agent speaks, median | 2.03 s | **1.41 s** (−0.61 s, −30%) |
+| all turns: caller stops → agent speaks, p50 | 1.90 s | **1.48 s** |
+| replies in the caller's language | 20 of 22 | **21 of 21** |
+| word error rate of the stored transcript, mean | 0.20 | **0.10** |
+| calls where one sentence was cut in two | 5 of 12 | 6 of 12 (not fixed by this) |
+| calls whose last answer is missing from the transcript | 2 of 12 | 1 of 12 |
+
+It held run by run: both "after" runs (first-turn medians 1.53 s and 1.29 s) beat both "before" runs
+(2.13 s and 1.97 s). The word-error drop comes mostly from the first fragment. Before the switch, the English
+recogniser either romanised it ("Mazhe internet.") or it was dropped from the stored transcript.
+
+**When this applies.** The page must know the caller's language before the call, for example from the app's
+language setting or the page locale. With a wrong guess the agent still switches, as before. The greeting stays
+in English because this agent has one `agent_welcome_message`. A per-language `welcome_message` in
+`multilingual_config` would fix that. I did not test it.
+
 ## Results (first real run, 2026-12-11)
 
 9 scripted web calls to one test agent, 17 measured agent turns, **$0.40** of trial credit
@@ -25,7 +59,7 @@ The raw API responses are in `tests/fixtures/run1/` and the tests run on them.
    and a language-switch cancel). For an analyst reading call history or a webhook, these calls look
    unanswered. *Likely component: the conversation record, not ASR/LLM/TTS.* Not confirmed: whether the caller
    heard the audio. The recording endpoint returned 3.5–8.7 s clips for 19–33 s calls, so I did not use them.
-2. **One spoken sentence is cut into two turns, and the agent starts answering the first half (3 of 8 calls).**
+2. **One spoken sentence is cut into two turns, and the agent starts answering the first half (4 of 8 calls).**
    "My internet has not been working since this morning" arrived as "My internet has not." | "Not been working…",
    and the agent began "I'm sorry for" before the caller finished. The cut repeats the boundary word
    ("has not." / "Not been", "internet." / "Net", "किमती." / "टीचे"). The caller audio has no pause over 150 ms at
@@ -58,10 +92,11 @@ the rest). Out of scope: the agent declined correctly in Marathi (only in the lo
 
 **Limits, read before quoting any of this.** One run of 9 calls on one agent configuration, made by me. The
 caller is synthetic speech (edge-tts), not people, and the noise is synthetic pink noise. It is a free-trial
-account over web calls, not phone lines. A rerun will differ: I have not yet measured how often each finding
-repeats. The language and agent-config choices are mine (`agent/agent_config.json`); a different start language
-or ASR would change findings 2 and 3. Before this run, two test calls (7.25 cents) found and fixed bugs in the
-harness itself (see below).
+account over web calls, not phone lines. The later before/after runs show how often findings repeat:
+sentence splits in 5–6 of 12 calls per condition, and a missing last answer in 1–2 of 12. The language and
+agent-config choices are mine (`agent/agent_config.json`). Before this run, two test calls (7.25 cents) found
+and fixed bugs in the harness itself (see below). Total trial credit used for everything here: $1.36
+(1 more check call and the 18 before/after calls cost $0.88).
 
 ## How it works
 
@@ -125,6 +160,8 @@ python -m harness.run estimate      # worst-case billed minutes and dollars, bef
 python -m harness.run calls --agent-id <your agent id> --yes
 python -m harness.run fetch  runs/<stamp>
 python -m harness.run report runs/<stamp>    # offline; writes REPORT.md and results.sqlite
+python -m harness.run calls --agent-id <id> --start-lang caller --yes   # same, each call starts in the caller's language
+python -m harness.compare --before runs/<a> --after runs/<b> --scenarios hi_clean,mr_clean --out COMPARE.md
 sqlite3 runs/<stamp>/results.sqlite < queries.sql
 ```
 

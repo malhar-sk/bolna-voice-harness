@@ -34,16 +34,17 @@
   - mr_out_of_scope: just before it, at 9.9 s: “Reply in progress cancelled for the switch to 'mr'”
 - **Reproduce:** `python -m harness.run calls --agent-id <id> --scenarios hi_interrupt,mr_out_of_scope --yes`, then `fetch` and `report`
 
-### 2. [medium] 3 of 8 calls: one caller sentence was cut into separate turns, and the agent started answering the first half
+### 2. [medium] 4 of 8 calls: one caller sentence was cut into separate turns, and the agent started answering the first half
 
-- **Likely component:** ASR (endpointing / end-of-speech detection). Why: each caller turn is one continuous clip with no pause over 150 ms, yet Bolna logged more user messages than turns spoken; the cut falls inside a phrase and the boundary word is often repeated.
+- **Likely component:** ASR (endpointing / end-of-speech detection). Why: each caller turn is one continuous clip with no pause over 150 ms, yet the ASR log has more final segments than turns spoken; the cut falls inside a phrase and the boundary word is often repeated.
 - **Evidence:**
-  - en_clean: 3 user messages for 2 spoken turns: “My internet has not.” | “Not been working since this morning.” | “Which plans do you have under 500 rupees?”
-  - en_noisy: 3 user messages for 2 spoken turns: “My internet.” | “Net has not been working since this morning.” | “Which plans do you have under five hundred ru…”
-  - mr_noisy: 4 user messages for 2 spoken turns: “Mazhe internet.” | “नेट आज सकाळपासून चालत नाही.” | “₹500 पेक्षा कमी किमती.” | “टीचे कोणते प्लॅन आहे?”
+  - en_clean: 3 final ASR segments for 2 spoken turns: “My internet has not.” | “Not been working since this morning.” | “Which plans do you have under 500 rupees?”
+  - en_noisy: 3 final ASR segments for 2 spoken turns: “My internet.” | “Net has not been working since this morning.” | “Which plans do you have under five hundred ru…”
+  - mr_noisy: 4 final ASR segments for 2 spoken turns: “Mazhe internet.” | “Net aaj sakalpasun chalat nahi.” | “₹500 पेक्षा कमी किमती.” | “टीचे कोणते प्लॅन आहे?”
+  - mr_out_of_scope: 2 final ASR segments for 1 spoken turns: “Kaal cricket samnyat.” | “Tyat kon jinkale?”
   - en_clean: agent replies to the first half: “I’m sorry for”
   - en_noisy: agent replies to the first half: “Sorry to hear that.”
-- **Reproduce:** `python -m harness.run calls --agent-id <id> --scenarios en_clean,en_noisy,mr_noisy --yes`, then `fetch` and `report`
+- **Reproduce:** `python -m harness.run calls --agent-id <id> --scenarios en_clean,en_noisy,mr_noisy,mr_out_of_scope --yes`, then `fetch` and `report`
 
 ### 3. [medium] switching from English to Hindi/Marathi adds about 0.6 s to the caller's first turn
 

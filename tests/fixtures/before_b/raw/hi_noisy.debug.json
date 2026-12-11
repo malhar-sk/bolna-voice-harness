@@ -1,0 +1,451 @@
+{
+ "execution_id": "6da39a46-47b9-47d7-bcf4-7e7a1dc7c087",
+ "unavailable": {},
+ "execution": {
+  "id": "6da39a46-47b9-47d7-bcf4-7e7a1dc7c087",
+  "agent_id": "992b5e09-136e-4efc-b285-70110fefba2f",
+  "agent_version_id": "e86ddae4-7a1d-41b7-b071-b0ab8114d37e",
+  "status": "completed",
+  "provider": "web-call",
+  "created_at": "2026-12-11T17:29:53.981713+00:00",
+  "initiated_at": "2026-12-11T17:29:53.981689",
+  "conversation_duration": 33.5,
+  "total_cost": 5.5,
+  "cost_breakdown": {
+   "llm": 0.074,
+   "network": 0.0,
+   "platform": 2.0,
+   "synthesizer": 1.004,
+   "transcriber": 0.319,
+   "llm_breakdown": {
+    "hangup": 0,
+    "routing": 0,
+    "analytics": 0,
+    "voicemail": 0,
+    "extraction": 0,
+    "conversation": 0.074,
+    "summarization": 0
+   },
+   "total_cost_to_deduct": 4.103,
+   "synthesizer_breakdown": {
+    "conversation": 1.004,
+    "welcome_message": 0
+   },
+   "transcriber_breakdown": {
+    "analytics": 0,
+    "conversation": 0.319
+   }
+  },
+  "usage_breakdown": {
+   "llmModel": {
+    "gpt-4.1-mini": {
+     "input": 1501,
+     "output": 85
+    }
+   },
+   "voice_id": "simran",
+   "llmTokens": 0,
+   "provider_source": {
+    "llm": "bolna",
+    "synthesizer": "bolna",
+    "transcriber": "bolna"
+   },
+   "synthesizer_model": "bulbul:v3",
+   "transcriber_model": "saaras:v4",
+   "llm_usage_breakdown": {
+    "hangup": null,
+    "analytics": null,
+    "extraction": null,
+    "disposition": {
+     "input": 0,
+     "model": null,
+     "output": 0,
+     "reasoning": 0,
+     "cached_tokens": 0,
+     "llm_key_source": []
+    },
+    "conversation": {
+     "input": 1501,
+     "model": "gpt-4.1-mini",
+     "output": 85,
+     "provider": "openai",
+     "service_tier": null,
+     "routing_target": null,
+     "provider_connected": false
+    },
+    "summarization": null
+   },
+   "synthesizer_provider": "sarvam",
+   "transcriber_duration": 34.14,
+   "transcriber_language": "en",
+   "transcriber_provider": "sarvam",
+   "synthesizer_characters": 251,
+   "synthesizer_usage_breakdown": {
+    "provider_connected": false,
+    "welcome_message_cache": true,
+    "conversation_characters": 251,
+    "welcome_message_characters": 0
+   },
+   "transcriber_usage_breakdown": {
+    "provider_connected": false,
+    "transcriber_duration": 34.14
+   },
+   "voicemail_detection_enabled": false,
+   "endpointing": 500,
+   "incremental_delay": 900,
+   "buffer_size": 150,
+   "hangup_after_silence": 20,
+   "check_if_user_online": true,
+   "trigger_user_online_message_after": 10
+  },
+  "telephony_data": {
+   "duration": 33.5,
+   "to_number": null,
+   "from_number": null,
+   "recording_url": "<removed>",
+   "hosted_telephony": true,
+   "provider_call_id": "<removed>",
+   "call_type": "outbound",
+   "provider": "web-call",
+   "hangup_by": "Recipient",
+   "hangup_reason": "Normal hangup",
+   "hangup_provider_code": null,
+   "ring_duration": null,
+   "post_dial_delay": null,
+   "to_number_carrier": null
+  },
+  "latency_data": {
+   "stream_id": 412.26343,
+   "time_to_first_audio": 412.70483,
+   "region": "in",
+   "transcriber": {
+    "time_to_connect": 76,
+    "turns": []
+   },
+   "llm": {
+    "time_to_connect": null,
+    "turns": [
+     {
+      "time_to_first_token": null,
+      "time_to_last_token": null,
+      "turn": 1
+     },
+     {
+      "time_to_first_token": 367.74584,
+      "time_to_last_token": 781.88695,
+      "turn": 2
+     },
+     {
+      "time_to_first_token": 528.17743,
+      "time_to_last_token": 759.82601,
+      "turn": 3
+     },
+     {
+      "time_to_first_token": 393.30694,
+      "time_to_last_token": 718.1363,
+      "turn": 4
+     }
+    ]
+   },
+   "synthesizer": {
+    "time_to_connect": 38,
+    "turns": [
+     {
+      "time_to_first_token": 3,
+      "time_to_last_token": 1267,
+      "turn": 2
+     },
+     {
+      "time_to_first_token": 157,
+      "time_to_last_token": null,
+      "turn": 3
+     },
+     {
+      "time_to_first_token": 13,
+      "time_to_last_token": 2696,
+      "turn": 4
+     }
+    ]
+   },
+   "rag": null,
+   "interruption_stats": {
+    "user_speaking_ms": 3,
+    "agent_speaking_ms": 18841,
+    "total_interruptions": 1,
+    "talk_to_listen_ratio": 100.0,
+    "barge_in_recovery_rate": 100.0,
+    "barge_in_recovery_count": 1,
+    "longest_agent_monologue_ms": 9052,
+    "agent_interrupted_user_count": 0,
+    "user_interrupted_agent_count": 1
+   }
+  },
+  "context_details": {
+   "recipient_data": {
+    "harness_scenario": "hi_noisy"
+   }
+  },
+  "retry_count": 0
+ },
+ "progression": {
+  "call_start_at": "2026-12-11T17:29:56.645391+00:00",
+  "turns": [
+   {
+    "sequence_id": 2,
+    "turn_id": 1,
+    "asr_end_to_user_end_ms": 526.94,
+    "llm_start_to_asr_end_ms": 566.71,
+    "llm_duration_ms": 781.8869540020823,
+    "tts_start_to_llm_end_ms": 1.96,
+    "tts_start_to_llm_start_ms": 783.85,
+    "agent_speech_to_tts_start_ms": 159.94,
+    "agent_speech_to_tts_first_audio_ms": 156.94
+   },
+   {
+    "sequence_id": 3,
+    "turn_id": 2,
+    "asr_end_to_user_end_ms": 226.69,
+    "llm_start_to_asr_end_ms": 2.14,
+    "llm_duration_ms": 759.8260050043464,
+    "tts_start_to_llm_end_ms": 1.15,
+    "tts_start_to_llm_start_ms": 760.98,
+    "agent_speech_to_tts_start_ms": 161.41,
+    "agent_speech_to_tts_first_audio_ms": 4.41
+   },
+   {
+    "sequence_id": 4,
+    "turn_id": 3,
+    "asr_end_to_user_end_ms": 447.95,
+    "llm_start_to_asr_end_ms": 3.95,
+    "llm_duration_ms": 718.1363000050187,
+    "tts_start_to_llm_end_ms": 1.15,
+    "tts_start_to_llm_start_ms": 719.29,
+    "agent_speech_to_tts_start_ms": 218.29,
+    "agent_speech_to_tts_first_audio_ms": 205.29
+   }
+  ],
+  "transcript": [
+   {
+    "kind": "message",
+    "role": "agent",
+    "text": "Hello, this is Sampark Fiber support. How can I help you?"
+   },
+   {
+    "kind": "message",
+    "asr_turn_id": 1,
+    "role": "user",
+    "text": "मेरा इंटरनेट आज सुबह से नहीं चल रहा है।",
+    "interrupted": false
+   },
+   {
+    "kind": "message",
+    "sequence_id": 2,
+    "role": "agent",
+    "text": "माफ़ कीजिएगा, आपकी समस्या के लिए एक इंजीनियर 4 घंटे के अंदर कॉल करेगा। कृपया अपना रजिस्टर्ड फोन नंबर बताएं।"
+   },
+   {
+    "kind": "message",
+    "asr_turn_id": 2,
+    "role": "user",
+    "text": "₹500 से कम में कौन?",
+    "interrupted": false
+   },
+   {
+    "kind": "message",
+    "asr_turn_id": 3,
+    "role": "user",
+    "text": "कौन से प्लान हैं?",
+    "interrupted": false
+   },
+   {
+    "kind": "message",
+    "sequence_id": 4,
+    "role": "agent",
+    "text": "हमारे प्लान हैं: Basic 40 Mbps ₹399, Plus 100 Mbps"
+   },
+   {
+    "kind": "event",
+    "ts_ms": 33477.92,
+    "ts": "2026-12-11T17:30:30.123311+00:00",
+    "label": "Participant disconnected"
+   }
+  ]
+ },
+ "logs": [
+  {
+   "created_at": "2026-12-11 17:29:57.058047",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Hello, this is Sampark Fiber support. How can I help you?"
+  },
+  {
+   "created_at": "2026-12-11 17:30:06.804843",
+   "component": "transcriber",
+   "type": "response",
+   "provider": "sarvam",
+   "data": "Mera internet aaj subah se nahi chal raha hai.",
+   "latency": 9.713829517364502
+  },
+  {
+   "created_at": "2026-12-11 17:30:06.805608",
+   "component": "llm",
+   "type": "request",
+   "provider": "gpt-4.1-mini",
+   "data": "system: \n## Agent Prompt:\n\nYou are the phone support agent for Sampark Fiber, a home broadband company in Pune. You help with three things only: internet outages, plans, and bills. Plans: Basic 40 Mbps for 399 rupees a month, Plus 100 Mbps for 599 rupees, Max 300 Mbps for 999 rupees. For an outage, apologise, say an engineer will call back within 4 hours, and ask for the registered phone number. If asked about anything else, politely say you can only help with Sampark Fiber internet, plans and bills. Never make up facts. Always reply in the language the caller is speaking: English, Hindi or Marathi. Keep every reply to one or two short sentences.\n\n## Call information:\n\n### Variables:\nagent_id is \"992b5e09-136e-4efc-b285-70110fefba2f\"\nexecution_id is \"6da39a46-47b9-47d7-bcf4-7e7a1dc7c087\"\n\n### Today Current Date and Time:\n Friday, December 11, 2026 at 09:29:56 AM local time in the America/Los_Angeles timezone. Use this information to ensure all time-related responses are accurate and contextually relevant based on the user's location.\n\n\n## Transcript:\n\n\n## Language note:\nThe user is now speaking English ('en'). From this point onward, respond only in English, regardless of the language used earlier in the conversation or elsewhere in this prompt. This instruction overrides all other language preferences, language-selection rules, and multilingual script variants. For the remainder of the call, use only the English version of every question, FAQ, sample response, objection-handling response, and closing line. If a English version is not provided, translate the available version into clear, natural English while preserving its exact meaning. Never translate or alter proper nouns, brand names, alphanumeric identifiers, digits, codes, or lines these instructions mark as verbatim/legal — read those exactly as written; they are language-neutral.\nassistant: Hello, this is Sampark Fiber support. How can I help you?\nuser: Mera internet aaj subah se nahi chal raha hai.\n"
+  },
+  {
+   "created_at": "2026-12-11 17:30:07.107003",
+   "component": "llm_language_switch",
+   "type": "request",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"transcript\": \"मेरा इंटरनेट आज सुबह से नहीं चल रहा है।\", \"available_languages\": [\"en\", \"hi\", \"mr\"]}"
+  },
+  {
+   "created_at": "2026-12-11 17:30:07.365038",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"detected_language\": \"hi\", \"detection_confidence\": 1.0, \"target_language\": \"hi\", \"target_confidence\": 0.975, \"explicit_request\": false, \"reasoning\": \"jev: caller speaking Hindi\"}",
+   "latency": 0.258035
+  },
+  {
+   "created_at": "2026-12-11 17:30:07.367158",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "",
+   "data": "Reply in progress cancelled for the switch to 'hi'"
+  },
+  {
+   "created_at": "2026-12-11 17:30:07.369145",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "",
+   "data": "switched en → hi (transcriber hi, voice hi, prompt hi)"
+  },
+  {
+   "created_at": "2026-12-11 17:30:08.153463",
+   "component": "llm",
+   "type": "response",
+   "provider": "gpt-4.1-mini",
+   "data": " माफ़ कीजिएगा, आपकी समस्या के लिए एक इंजीनियर 4 घंटे के अंदर कॉल करेगा। कृपया अपना रजिस्टर्ड फोन नंबर बताएं।",
+   "latency": 0.367746
+  },
+  {
+   "created_at": "2026-12-11 17:30:08.154211",
+   "component": "synthesizer",
+   "type": "request",
+   "provider": "sarvam/bulbul:v3",
+   "data": "माफ़ कीजिएगा, आपकी समस्या के लिए एक इंजीनियर 4 घंटे के अंदर कॉल करेगा। कृपया अपना रजिस्टर्ड फोन नंबर बताएं।"
+  },
+  {
+   "created_at": "2026-12-11 17:30:08.311648",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "माफ़ कीजिएगा, आपकी समस्या के लिए एक इंजीनियर 4 घंटे के अंदर कॉल करेगा। कृपया अपना रजिस्टर्ड फोन नंबर बताएं।",
+   "latency": 0.002699637996556703
+  },
+  {
+   "created_at": "2026-12-11 17:30:19.190780",
+   "component": "transcriber",
+   "type": "response",
+   "provider": "sarvam",
+   "data": "₹500 से कम में कौन?",
+   "latency": 11.736733436584473
+  },
+  {
+   "created_at": "2026-12-11 17:30:19.191580",
+   "component": "llm",
+   "type": "request",
+   "provider": "gpt-4.1-mini",
+   "data": "Hindi ('hi'). From this point onward, respond only in Hindi, regardless of the language used earlier in the conversation or elsewhere in this prompt. This instruction overrides all other language preferences, language-selection rules, and multilingual script variants. For the remainder of the call, use only the Hindi version of every question, FAQ, sample response, objection-handling response, and closing line. If a Hindi version is not provided, translate the available version into clear, natural Hindi while preserving its exact meaning. Never translate or alter proper nouns, brand names, alphanumeric identifiers, digits, codes, or lines these instructions mark as verbatim/legal — read those exactly as written; they are language-neutral.\nassistant: Hello, this is Sampark Fiber support. How can I help you?\nuser: मेरा इंटरनेट आज सुबह से नहीं चल रहा है।\nassistant:  माफ़ कीजिएगा, आपकी समस्या के लिए एक इंजीनियर 4 घंटे के अंदर कॉल करेगा। कृपया अपना रजिस्टर्ड फोन नंबर बताएं।\nuser: ₹500 से कम में कौन?\n",
+   "data_shared_prefix_chars": 1112
+  },
+  {
+   "created_at": "2026-12-11 17:30:19.951734",
+   "component": "llm",
+   "type": "response",
+   "provider": "gpt-4.1-mini",
+   "data": " हमारे प्लान्स में Basic 40 Mbps है जो ₹399 प्रति माह है।",
+   "latency": 0.528177
+  },
+  {
+   "created_at": "2026-12-11 17:30:19.952479",
+   "component": "synthesizer",
+   "type": "request",
+   "provider": "sarvam/bulbul:v3",
+   "data": "हमारे प्लान्स में Basic 40 Mbps है जो ₹399 प्रति माह है।"
+  },
+  {
+   "created_at": "2026-12-11 17:30:20.111158",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "हमारे प्लान्स में Basic 40 Mbps है जो ₹399 प्रति माह है।",
+   "latency": 0.15694039299705764
+  },
+  {
+   "created_at": "2026-12-11 17:30:20.134743",
+   "component": "transcriber",
+   "type": "response",
+   "provider": "sarvam",
+   "data": "कौन से प्लान हैं?",
+   "latency": 0.7416377600020496
+  },
+  {
+   "created_at": "2026-12-11 17:30:20.135582",
+   "component": "llm",
+   "type": "request",
+   "provider": "gpt-4.1-mini",
+   "data": "user: कौन से प्लान हैं?\n",
+   "data_shared_prefix_chars": 2122
+  },
+  {
+   "created_at": "2026-12-11 17:30:20.435126",
+   "component": "llm_language_switch",
+   "type": "request",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"transcript\": \"500 रुपये से कम में कौन से प्लान हैं?\", \"available_languages\": [\"en\", \"hi\", \"mr\"]}"
+  },
+  {
+   "created_at": "2026-12-11 17:30:20.713041",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"detected_language\": \"hi\", \"detection_confidence\": 1.0, \"target_language\": null, \"target_confidence\": 0.0, \"explicit_request\": false, \"reasoning\": \"jev: speaking the active language\"}",
+   "latency": 0.277915
+  },
+  {
+   "created_at": "2026-12-11 17:30:20.854025",
+   "component": "llm",
+   "type": "response",
+   "provider": "gpt-4.1-mini",
+   "data": " हमारे प्लान हैं: Basic 40 Mbps ₹399, Plus 100 Mbps ₹599, और Max 300 Mbps ₹999 प्रति माह।",
+   "latency": 0.393307
+  },
+  {
+   "created_at": "2026-12-11 17:30:20.854788",
+   "component": "synthesizer",
+   "type": "request",
+   "provider": "sarvam/bulbul:v3",
+   "data": "हमारे प्लान हैं: Basic 40 Mbps ₹399, Plus 100 Mbps ₹599, और Max 300 Mbps ₹999 प्रति माह।"
+  },
+  {
+   "created_at": "2026-12-11 17:30:20.869511",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "हमारे प्लान हैं: Basic 40 Mbps ₹399, Plus 100 Mbps ₹599, और Max 300 Mbps ₹999 प्रति माह।",
+   "latency": 0.013212024001404643
+  },
+  {
+   "created_at": null,
+   "component": "webhook",
+   "type": "response",
+   "provider": "bolna",
+   "status": "not_configured",
+   "data": []
+  }
+ ]
+}

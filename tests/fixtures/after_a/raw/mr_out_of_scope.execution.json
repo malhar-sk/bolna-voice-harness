@@ -1,0 +1,200 @@
+{
+ "id": "b27807b2-62e3-4636-a78b-8b41f27639bf",
+ "agent_id": "992b5e09-136e-4efc-b285-70110fefba2f",
+ "batch_id": null,
+ "scheduled_at": null,
+ "answered_by_voice_mail": null,
+ "conversation_duration": 18.9,
+ "total_cost": 2.75,
+ "transcript": "assistant: Hello, this is Sampark Fiber support. How can I help you?\nuser: काल क्रिकेट सामन्यात.\nuser: यात कोण जिंकले?\n",
+ "usage_breakdown": {
+  "llmModel": {
+   "gpt-4.1-mini": {
+    "input": 465,
+    "output": 38
+   }
+  },
+  "voice_id": "simran",
+  "llmTokens": 0,
+  "agent_language": {
+   "applied": "mr",
+   "requested": "mr"
+  },
+  "provider_source": {
+   "llm": "bolna",
+   "synthesizer": "bolna",
+   "transcriber": "bolna"
+  },
+  "synthesizer_model": "bulbul:v3",
+  "transcriber_model": "saaras:v4",
+  "llm_usage_breakdown": {
+   "hangup": null,
+   "analytics": null,
+   "extraction": null,
+   "disposition": {
+    "input": 0,
+    "model": null,
+    "output": 0,
+    "reasoning": 0,
+    "cached_tokens": 0,
+    "llm_key_source": []
+   },
+   "conversation": {
+    "input": 465,
+    "model": "gpt-4.1-mini",
+    "output": 38,
+    "provider": "openai",
+    "service_tier": null,
+    "routing_target": null,
+    "provider_connected": false
+   },
+   "summarization": null
+  },
+  "synthesizer_provider": "sarvam",
+  "transcriber_duration": 3.46,
+  "transcriber_language": "mr",
+  "transcriber_provider": "sarvam",
+  "synthesizer_characters": 125,
+  "synthesizer_usage_breakdown": {
+   "provider_connected": false,
+   "welcome_message_cache": true,
+   "conversation_characters": 125,
+   "welcome_message_characters": 0
+  },
+  "transcriber_usage_breakdown": {
+   "provider_connected": false,
+   "transcriber_duration": 3.46
+  },
+  "voicemail_detection_enabled": false,
+  "endpointing": 500,
+  "incremental_delay": 900,
+  "buffer_size": 150,
+  "hangup_after_silence": 20,
+  "check_if_user_online": true,
+  "trigger_user_online_message_after": 10
+ },
+ "cost_breakdown": {
+  "llm": 0.025,
+  "network": 0.0,
+  "platform": 1.0,
+  "synthesizer": 0.5,
+  "transcriber": 0.032,
+  "llm_breakdown": {
+   "hangup": 0,
+   "routing": 0,
+   "analytics": 0,
+   "voicemail": 0,
+   "extraction": 0,
+   "conversation": 0.025,
+   "summarization": 0
+  },
+  "total_cost_to_deduct": 2.193,
+  "synthesizer_breakdown": {
+   "conversation": 0.5,
+   "welcome_message": 0
+  },
+  "transcriber_breakdown": {
+   "analytics": 0,
+   "conversation": 0.032
+  }
+ },
+ "extracted_data": {},
+ "summary": null,
+ "error_message": null,
+ "status": "completed",
+ "agent_extraction": null,
+ "workflow_retries": null,
+ "rescheduled_at": null,
+ "custom_extractions": null,
+ "campaign_id": null,
+ "smart_status": null,
+ "user_number": null,
+ "agent_number": null,
+ "initiated_at": "2026-12-11T17:28:40.206074",
+ "retry_config": null,
+ "retry_count": 0,
+ "retry_history": null,
+ "agent_version_id": "e86ddae4-7a1d-41b7-b071-b0ab8114d37e",
+ "created_at": "2026-12-11T17:28:40.206095+00:00",
+ "updated_at": "2026-12-11T17:29:04.731651+00:00",
+ "processing_status": null,
+ "post_processing_phases": null,
+ "billing_settled": false,
+ "lid_data": null,
+ "termination_reason": "user_hung_up",
+ "telephony_data": {
+  "duration": 18.9,
+  "to_number": null,
+  "from_number": null,
+  "recording_url": "<removed>",
+  "hosted_telephony": true,
+  "provider_call_id": "<removed>",
+  "call_type": "outbound",
+  "provider": "web-call",
+  "hangup_by": "Recipient",
+  "hangup_reason": "Normal hangup",
+  "hangup_provider_code": null,
+  "ring_duration": null,
+  "post_dial_delay": null,
+  "to_number_carrier": null
+ },
+ "transfer_call_data": null,
+ "context_details": {
+  "recipient_data": {
+   "harness_scenario": "mr_out_of_scope"
+  }
+ },
+ "agent_context_details": {
+  "language": "mr"
+ },
+ "batch_run_details": null,
+ "provider": "web-call",
+ "latency_data": {
+  "stream_id": 427.68994,
+  "time_to_first_audio": 428.09302,
+  "region": "in",
+  "transcriber": {
+   "time_to_connect": 43,
+   "turns": []
+  },
+  "llm": {
+   "time_to_connect": null,
+   "turns": [
+    {
+     "time_to_first_token": null,
+     "time_to_last_token": null,
+     "turn": 1
+    },
+    {
+     "time_to_first_token": 410.9311,
+     "time_to_last_token": 810.45533,
+     "turn": 2
+    }
+   ]
+  },
+  "synthesizer": {
+   "time_to_connect": 44,
+   "turns": [
+    {
+     "time_to_first_token": 3,
+     "time_to_last_token": 1721,
+     "turn": 2
+    }
+   ]
+  },
+  "rag": null,
+  "interruption_stats": {
+   "user_speaking_ms": 2,
+   "agent_speaking_ms": 11867,
+   "total_interruptions": 1,
+   "talk_to_listen_ratio": 100.0,
+   "barge_in_recovery_rate": 100.0,
+   "barge_in_recovery_count": 1,
+   "longest_agent_monologue_ms": 8795,
+   "agent_interrupted_user_count": 0,
+   "user_interrupted_agent_count": 1
+  }
+ },
+ "tool_call_logs": [],
+ "node_extracted_data": null
+}

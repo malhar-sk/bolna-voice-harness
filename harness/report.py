@@ -80,10 +80,10 @@ def findings(scores: list[CallScore]) -> list[Finding]:
         out.append(Finding("medium", f"{len(split)} of {sum(1 for x in scores if x.turns_expected)} calls: one caller sentence was "
                            "cut into separate turns, and the agent started answering the first half",
                            "ASR (endpointing / end-of-speech detection)",
-                           "each caller turn is one continuous clip with no pause over 150 ms, yet Bolna logged more user "
-                           "messages than turns spoken; the cut falls inside a phrase and the boundary word is often repeated",
-                           [f"{x.scenario}: {x.user_msgs} user messages for {x.turns_expected} spoken turns: "
-                            + " | ".join(_q(t, 45) for t in x.user_texts) for x in split]
+                           "each caller turn is one continuous clip with no pause over 150 ms, yet the ASR log has more final "
+                           "segments than turns spoken; the cut falls inside a phrase and the boundary word is often repeated",
+                           [f"{x.scenario}: {len(x.asr_segments)} final ASR segments for {x.turns_expected} spoken turns: "
+                            + " | ".join(_q(t, 45) for _, t in x.asr_segments) for x in split]
                            + [f"{x.scenario}: agent replies to the first half: " + ", ".join(_q(t, 40) for t, _ in x.agent_replies[:1])
                               for x in split if x.agent_replies][:2],
                            _repro([x.scenario for x in split]), [x.scenario for x in split]))

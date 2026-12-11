@@ -47,10 +47,14 @@ def get_debug(run_id: str) -> dict:
     return request("GET", f"/executions/{run_id}/debug")[1]
 
 
-def mint_session(agent_id: str, user_data: dict | None = None) -> tuple[int, dict]:
+def mint_session(agent_id: str, user_data: dict | None = None, language: str | None = None) -> tuple[int, dict]:
+    """POST /web-call/session. `language` sets agent_data.language: the language the call starts in
+    (documented on the Web Call SDK page; the only agent_data key the API accepts)."""
     body: dict = {"agent_id": agent_id}
     if user_data:
         body["user_data"] = user_data
+    if language:
+        body["agent_data"] = {"language": language}
     try:
         return request("POST", "/web-call/session", body)
     except BolnaError as e:

@@ -24,6 +24,7 @@ WEB, AUDIO = ROOT / "web", ROOT / "audio"
 
 class Handler(BaseHTTPRequestHandler):
     agent_id = ""
+    start_lang = None  # None: the agent's own start language; "caller": start in the scenario's language
     mints: list[dict] = []  # status + run_id per mint, for the run log
 
     def log_message(self, *_):  # keep stdout quiet
@@ -57,14 +58,17 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(404, {"error": "not found"})
         n = int(self.headers.get("Content-Length") or 0)
         body = json.loads(self.rfile.read(n) or b"{}")
-        status, resp = bolna.mint_session(self.agent_id, body.get("user_data"))
-        Handler.mints.append({"status": status, "run_id": resp.get("run_id"),
+        ud = body.get("user_data") or {}
+        sc = BY_ID.get(ud.get("harness_scenario", ""))
+        lang = sc.lang if (self.start_lang == "caller" and sc) else None
+        status, resp = bolna.mint_session(self.agent_id, ud, lang)
+        Handler.mints.append({"status": status, "run_id": resp.get("run_id"), "start_language": lang,
                               "error": None if status < 300 else resp})
         self._json(status, resp)
 
 
-def serve(agent_id: str, port: int = 0) -> tuple[ThreadingHTTPServer, int]:
-    Handler.agent_id = agent_id
+def serve(agent_id: str, port: int = 0, start_lang: str | None = None) -> tuple[ThreadingHTTPServer, int]:
+    Handler.agent_id, Handler.start_lang = agent_id, start_lang
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, srv.server_address[1]

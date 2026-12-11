@@ -1,0 +1,93 @@
+{
+ "events": [
+  {
+   "t": 280,
+   "type": "scenario",
+   "id": "hi_interrupt"
+  },
+  {
+   "t": 345,
+   "type": "state-change",
+   "value": "connecting"
+  },
+  {
+   "t": 552,
+   "type": "getUserMedia",
+   "n": 1
+  },
+  {
+   "t": 553,
+   "type": "media-permission"
+  },
+  {
+   "t": 636,
+   "type": "getUserMedia",
+   "n": 2
+  },
+  {
+   "t": 2653,
+   "type": "state-change",
+   "value": "ringing"
+  },
+  {
+   "t": 2774,
+   "type": "state-change",
+   "value": "active"
+  },
+  {
+   "t": 2774,
+   "type": "call-start"
+  },
+  {
+   "t": 2774,
+   "type": "started",
+   "run_id": "aeeace8c-ffe9-476c-a019-757cc764de9d"
+  },
+  {
+   "t": 14441,
+   "type": "turn-played",
+   "index": 0
+  },
+  {
+   "t": 21255,
+   "type": "turn-played",
+   "index": 1
+  },
+  {
+   "t": 30269,
+   "type": "state-change",
+   "value": "ended"
+  },
+  {
+   "t": 30269,
+   "type": "call-end",
+   "reason": "local-hangup"
+  },
+  {
+   "t": 30270,
+   "type": "stopped-by-harness"
+  }
+ ],
+ "turns": [
+  {
+   "index": 0,
+   "text": "मुझे आपके सारे प्लान के बारे में विस्तार से बताइए।",
+   "trigger": "after_agent",
+   "start_ms": 9803,
+   "end_ms": 14441
+  },
+  {
+   "index": 1,
+   "text": "रुकिए, बस सबसे सस्ता प्लान बताइए।",
+   "trigger": "barge_in",
+   "start_ms": 17488,
+   "end_ms": 21255
+  }
+ ],
+ "run_id": "aeeace8c-ffe9-476c-a019-757cc764de9d",
+ "done": true,
+ "scenario": "hi_interrupt",
+ "wall_seconds": 30.3,
+ "console": [],
+ "placed_at": "2026-12-11T17:36:17.084594+00:00"
+}
