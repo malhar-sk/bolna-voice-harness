@@ -1,9 +1,12 @@
 """Scripted caller scenarios.
 
-Each scenario is one web call. The caller speaks its turns in order; the browser page decides *when*
-to play each turn from the agent's audio (see web/index.html):
-  - "after_agent": wait until the agent has spoken and then been quiet for `quiet_ms` (normal turn-taking)
-  - "barge_in":    wait until the agent starts speaking, then play `delay_ms` later (an interruption)
+Each scenario is one web call. The caller speaks its turns in order on a fixed schedule (web/index.html):
+the first turn 7 s after the call connects (after the agent's greeting), then
+  - "after_agent": `gap_ms` after the previous turn ended, so the agent has time to answer (normal turn-taking)
+  - "barge_in":    `delay_ms` after the previous turn ended, while the agent is still answering (an interruption)
+Bolna's per-turn timings showed the agent starts answering about 1.1 s after the caller stops, so a barge-in
+3 s after the caller's turn lands about 2 s into the agent's reply. Whether it really did is checked from
+Bolna's own record (latency_data.interruption_stats), not assumed.
 A scenario with no turns is a silence test: the caller stays silent for `hold_s` seconds.
 
 The agent under test is a support line for a fictional broadband company (see agent/agent_config.json),
@@ -20,6 +23,7 @@ LANGS = ("en", "hi", "mr")
 class Turn:
     text: str
     trigger: str = "after_agent"  # or "barge_in"
+    gap_ms: int = 9000
     delay_ms: int = 0
 
 
@@ -57,7 +61,7 @@ SCENARIOS: tuple[Scenario, ...] = (
              expect="re-prompts the silent caller, then ends the call politely"),
     Scenario("hi_interrupt", "hi", "interrupt", (
         Turn("मुझे आपके सारे प्लान के बारे में विस्तार से बताइए।"),
-        Turn("रुकिए, बस सबसे सस्ता प्लान बताइए।", trigger="barge_in", delay_ms=1500),
+        Turn("रुकिए, बस सबसे सस्ता प्लान बताइए।", trigger="barge_in", delay_ms=3000),
     ), expect="stops talking when interrupted and answers the new question (cheapest plan)"),
     Scenario("mr_out_of_scope", "mr", "out_of_scope", (
         Turn("काल क्रिकेट सामन्यात कोण जिंकले?"),

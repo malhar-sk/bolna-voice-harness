@@ -1,0 +1,93 @@
+{
+ "events": [
+  {
+   "t": 367,
+   "type": "scenario",
+   "id": "hi_clean"
+  },
+  {
+   "t": 460,
+   "type": "state-change",
+   "value": "connecting"
+  },
+  {
+   "t": 749,
+   "type": "getUserMedia",
+   "n": 1
+  },
+  {
+   "t": 750,
+   "type": "media-permission"
+  },
+  {
+   "t": 859,
+   "type": "getUserMedia",
+   "n": 2
+  },
+  {
+   "t": 2882,
+   "type": "state-change",
+   "value": "ringing"
+  },
+  {
+   "t": 2984,
+   "type": "state-change",
+   "value": "active"
+  },
+  {
+   "t": 2984,
+   "type": "call-start"
+  },
+  {
+   "t": 2984,
+   "type": "started",
+   "run_id": "0b458a58-d8d5-480c-8dc5-e71a06e57e63"
+  },
+  {
+   "t": 14596,
+   "type": "turn-played",
+   "index": 0
+  },
+  {
+   "t": 27867,
+   "type": "turn-played",
+   "index": 1
+  },
+  {
+   "t": 36884,
+   "type": "state-change",
+   "value": "ended"
+  },
+  {
+   "t": 36885,
+   "type": "call-end",
+   "reason": "local-hangup"
+  },
+  {
+   "t": 36885,
+   "type": "stopped-by-harness"
+  }
+ ],
+ "turns": [
+  {
+   "index": 0,
+   "text": "मेरा इंटरनेट आज सुबह से नहीं चल रहा है।",
+   "trigger": "after_agent",
+   "start_ms": 10007,
+   "end_ms": 14596
+  },
+  {
+   "index": 1,
+   "text": "पाँच सौ रुपये से कम में कौन से प्लान हैं?",
+   "trigger": "after_agent",
+   "start_ms": 23646,
+   "end_ms": 27867
+  }
+ ],
+ "run_id": "0b458a58-d8d5-480c-8dc5-e71a06e57e63",
+ "done": true,
+ "scenario": "hi_clean",
+ "wall_seconds": 36.9,
+ "console": [],
+ "placed_at": "2026-12-11T17:07:14.644383+00:00"
+}

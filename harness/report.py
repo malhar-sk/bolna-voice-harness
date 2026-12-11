@@ -37,6 +37,11 @@ def _repro(ids: list[str]) -> str:
     return f"`python -m harness.run calls --agent-id <id> --scenarios {','.join(ids)} --yes`, then `fetch` and `report`"
 
 
+def _unanswered(s: CallScore) -> list:
+    """Replies synthesized after the caller's last stored message, when the stored transcript ends on the caller."""
+    return [(t, x) for t, x in s.missing_replies if s.user_texts] if s.ends_on_user else []
+
+
 def findings(scores: list[CallScore]) -> list[Finding]:
     out: list[Finding] = []
     by = {s.scenario: s for s in scores}
@@ -48,68 +53,106 @@ def findings(scores: list[CallScore]) -> list[Finding]:
                                "the failure is before or outside the speech pipeline: session mint, connect or execution status",
                                [f"status={s.status}, termination_reason={s.termination_reason}"] +
                                [json.dumps(e, ensure_ascii=False)[:200] for e in s.errors], _repro([s.scenario]), [s.scenario]))
-    # 2. Transcription: wrong language heard, or high WER
+    # 2. The agent answered, but the stored transcript ends on the caller's unanswered question
+    gone = [s for s in scores if _unanswered(s)]
+    if gone:
+        ev = []
+        for s in gone:
+            t, text = _unanswered(s)[-1]
+            ev.append(f"{s.scenario}: stored transcript ends with the caller: {_q(s.user_texts[-1], 60)}; the debug logs show the "
+                      f"reply {_q(text, 90)} synthesized at {t:.1f} s, call disconnected at {s.disconnect_s:.1f} s")
+            if s.kind == "interrupt":
+                ev.append(f"{s.scenario}: the reply before it was cut off by the caller's barge-in "
+                          f"(interruption_stats user_interrupted_agent_count={s.interruptions.get('user_interrupted_agent_count')})")
+            else:
+                cancels = [(ct, x) for ct, x in s.switch_events if "cancelled" in x]
+                if cancels:
+                    ev.append(f"{s.scenario}: just before it, at {cancels[-1][0]:.1f} s: {_q(cancels[-1][1], 70)}")
+        out.append(Finding("high", f"{len(gone)} of {len(scores)} calls: the agent's answer to the caller's last question is missing "
+                           "from the stored transcript", "platform (conversation record after a cancelled reply)",
+                           "the LLM answered correctly and TTS produced the audio text well before hang-up, so ASR/LLM/TTS did "
+                           "their part; the gap is in what was written to the execution transcript (whether the audio was "
+                           "heard could not be confirmed: the recording API returned a clip much shorter than the call)",
+                           ev, _repro([s.scenario for s in gone]), [s.scenario for s in gone]))
+    # 3. One spoken sentence cut into several turns (end-of-speech detected too early)
+    split = [x for x in scores if x.split_turns > 0]
+    if split:
+        out.append(Finding("medium", f"{len(split)} of {sum(1 for x in scores if x.turns_expected)} calls: one caller sentence was "
+                           "cut into separate turns, and the agent started answering the first half",
+                           "ASR (endpointing / end-of-speech detection)",
+                           "each caller turn is one continuous clip with no pause over 150 ms, yet Bolna logged more user "
+                           "messages than turns spoken; the cut falls inside a phrase and the boundary word is often repeated",
+                           [f"{x.scenario}: {x.user_msgs} user messages for {x.turns_expected} spoken turns: "
+                            + " | ".join(_q(t, 45) for t in x.user_texts) for x in split]
+                           + [f"{x.scenario}: agent replies to the first half: " + ", ".join(_q(t, 40) for t, _ in x.agent_replies[:1])
+                              for x in split if x.agent_replies][:2],
+                           _repro([x.scenario for x in split]), [x.scenario for x in split]))
+    # 4. Transcription (only where the record is complete and unsplit: otherwise the gap is explained above)
     for s in scores:
-        if s.wer is None or s.kind == "silence":
+        if s.wer is None or s.kind == "silence" or s.split_turns or _unanswered(s):
             continue
         if s.user_lang_heard not in (s.lang, "unknown") and s.lang != "en":
             out.append(Finding("high", f"{s.scenario}: {LANG_NAME[s.lang]} speech was transcribed as {LANG_NAME[s.user_lang_heard]}",
-                               "ASR (language setting)",
-                               "the transcript itself is in the wrong language, so the LLM never saw what was said",
+                               "ASR (language setting)", "the transcript itself is in the wrong language",
                                [f"said: {_q(s.script)}", f"heard: {_q(s.heard)}", f"WER {s.wer:.2f}, CER {s.cer:.2f}"],
                                _repro([s.scenario]), [s.scenario]))
         elif s.wer > WER_FLAG:
             clean = by.get(s.scenario.replace("_noisy", "_clean")) if s.noisy else None
-            why = ("same speech scored WER {:.2f} without noise, so noise robustness is the difference".format(clean.wer)
-                   if clean and clean.wer is not None else "transcript differs from the script beyond spelling/number variants")
-            out.append(Finding("medium" if s.wer < 0.5 else "high",
-                               f"{s.scenario}: transcript misses what was said (WER {s.wer:.2f})", "ASR", why,
+            why = (f"same speech scored WER {clean.wer:.2f} without noise, so noise robustness is the difference"
+                   if clean and clean.wer is not None else "transcript differs from the script beyond number formatting")
+            out.append(Finding("medium", f"{s.scenario}: transcript misses what was said (WER {s.wer:.2f})", "ASR", why,
                                [f"said: {_q(s.script)}", f"heard: {_q(s.heard)}", f"WER {s.wer:.2f}, CER {s.cer:.2f}"],
                                _repro([s.scenario]), [s.scenario]))
-    # 3. Reply language
+    # 5. Language: switching away from the starting language
+    sw = [s for s in scores if any(x.startswith("switched") for _, x in s.switch_events)]
+    if sw:
+        sw_ms = [t["llm_start_to_asr_end_ms"] for s in sw for t in s.server_latency if (t["llm_start_to_asr_end_ms"] or 0) > 100]
+        other = [t["llm_start_to_asr_end_ms"] for s in scores for t in s.server_latency
+                 if t["llm_start_to_asr_end_ms"] is not None and t["llm_start_to_asr_end_ms"] <= 100]
+        early_en = [(s, t) for s in sw if s.lang != "en" for t, l in s.agent_replies[:1] if l == "en"]
+        gated = [(s, x) for s in sw for _, x in s.switch_events if "not switched" in x]
+        ev = [f"{len(sw)} calls switched language mid-call (agent starts in English): "
+              + ", ".join(f"{s.scenario} ({next(x for _, x in s.switch_events if x.startswith('switched'))[:16]})" for s in sw),
+              f"turns where a switch happened: {len(sw_ms)}, time from final transcript to LLM start "
+              f"{min(sw_ms):.0f}–{max(sw_ms):.0f} ms; all other turns: median {percentile(other, 50):.0f} ms" if sw_ms and other else ""]
+        ev += [f"{s.scenario}: first reply was in English: {_q(t, 50)} (to the fragment {_q(s.user_texts[0], 40)})" for s, (t, _) in
+               [(s, s.agent_replies[0]) for s, _ in early_en]]
+        ev += [f"{s.scenario}: {_q(x, 90)}" for s, x in gated]
+        out.append(Finding("medium", "switching from English to Hindi/Marathi adds about 0.6 s to the caller's first turn",
+                           "platform (multilingual language switch)",
+                           "the debug log shows 'Reply in progress cancelled for the switch' on exactly the turns with the extra "
+                           "~600 ms between final transcript and LLM start; turns without a switch spend a few ms there",
+                           [e for e in ev if e], _repro([s.scenario for s in sw]), [s.scenario for s in sw]))
+    # 6. Reply language (when not already explained by a split first fragment)
     for s in scores:
-        if s.reply_lang_ok is not None and s.reply_lang_ok < 1.0 and s.kind != "silence":
-            asr_ok = s.user_lang_heard in (s.lang, "unknown")
+        if s.reply_lang_ok is not None and s.reply_lang_ok < 1.0 and s.kind != "silence" and not s.split_turns:
             wrong = [(t, l) for t, l in s.agent_replies if l != s.lang]
-            out.append(Finding("high" if s.reply_lang_ok == 0 else "medium",
-                               f"{s.scenario}: agent replied in {LANG_NAME[wrong[0][1]]} to a {LANG_NAME[s.lang]} caller",
-                               "LLM (prompt / language config)" if asr_ok else "ASR, then LLM",
-                               "the caller's words reached the LLM in the right language, so the reply language was the LLM's choice"
-                               if asr_ok else "the transcript was already in the wrong language",
-                               [f"caller heard as: {_q(s.heard)}"] + [f"agent ({l}): {_q(t)}" for t, l in wrong[:2]] +
-                               [f"{int(s.reply_lang_ok * 100)}% of replies in {LANG_NAME[s.lang]}"], _repro([s.scenario]), [s.scenario]))
-    # 4. Latency
+            out.append(Finding("medium", f"{s.scenario}: agent replied in {LANG_NAME[wrong[0][1]]} to a {LANG_NAME[s.lang]} caller",
+                               "LLM (prompt / language config)", "the caller's words reached the LLM in the right language",
+                               [f"agent ({l}): {_q(t)}" for t, l in wrong[:2]], _repro([s.scenario]), [s.scenario]))
+    # 7. Latency: slow turns that are not explained by a language switch
     turns = [(s.scenario, t) for s in scores for t in s.server_latency if t["total_ms"] is not None]
-    slow = [(sid, t) for sid, t in turns if t["total_ms"] > LATENCY_FLAG_MS]
+    slow = [(sid, t) for sid, t in turns if t["total_ms"] > LATENCY_FLAG_MS and t["llm_start_to_asr_end_ms"] <= 100]
     if slow:
         seg_tot = {k: sum(t[k] for _, t in slow) for k in SEGMENTS}
         top = max(seg_tot, key=seg_tot.get)
-        out.append(Finding("medium", f"{len(slow)} of {len(turns)} agent turns took over {LATENCY_FLAG_MS} ms to start speaking",
+        out.append(Finding("low", f"{len(slow)} of {len(turns)} turns took over {LATENCY_FLAG_MS} ms without a language switch",
                            SEGMENT_COMPONENT[top],
-                           f"in the slow turns, `{top}` is the largest share of the delay ({seg_tot[top] / sum(seg_tot.values()):.0%})",
+                           f"in those turns `{top}` is the largest share of the delay ({seg_tot[top] / sum(seg_tot.values()):.0%})",
                            [f"{sid} turn {t['turn_id']}: total {t['total_ms']:.0f} ms = " +
                             " + ".join(f"{k.replace('_ms', '')} {t[k]:.0f}" for k in SEGMENTS) for sid, t in slow[:4]],
                            _repro(sorted({sid for sid, _ in slow})), sorted({sid for sid, _ in slow})))
-    # 5. Edge cases
+    # 8. Edge cases
     s = next((x for x in scores if x.kind == "silence"), None)
-    if s and s.status:
-        if not s.agent_spoke_after_greeting:
-            out.append(Finding("low", "silent caller: the agent never re-prompted", "agent config (silence handling)",
-                               "no agent message after the greeting while the caller was silent",
-                               [f"call ended by {s.end_reason_client or 'harness stop'}; termination_reason={s.termination_reason}; "
-                                f"duration {s.duration_s}s"], _repro([s.scenario]), [s.scenario]))
+    if s and s.status and not s.online_checks:
+        out.append(Finding("low", "silent caller: the agent never re-prompted", "agent config (silence handling)",
+                           "no agent message after the greeting while the caller was silent",
+                           [f"termination_reason={s.termination_reason}; duration {s.duration_s}s"], _repro([s.scenario]), [s.scenario]))
     s = next((x for x in scores if x.kind == "interrupt"), None)
-    if s and s.status:
-        barge = next((c for c in s.client_latency if c["index"] == 1), None)
-        if barge and not barge["agent_speaking_at_start"]:
-            out.append(Finding("low", "interrupt test did not interrupt: the agent had already stopped", "harness / test design",
-                               "the barge-in clip started while the agent was quiet, so this call says nothing about barge-in",
-                               ["agent_speaking_at_start=false for the barge-in turn"], _repro([s.scenario]), [s.scenario]))
-        elif s.interrupted_flag is False:
-            out.append(Finding("medium", "caller interrupted, but Bolna did not mark any turn as interrupted",
-                               "ASR / VAD (barge-in detection)",
-                               "the caller spoke over the agent (seen client-side) and the structured transcript has no interrupted=true row",
-                               [f"agent replies: {[_q(t, 80) for t, _ in s.agent_replies]}"], _repro([s.scenario]), [s.scenario]))
+    if s and s.status and not s.interruptions.get("user_interrupted_agent_count"):
+        out.append(Finding("medium", "caller talked over the agent, but Bolna recorded no interruption", "ASR / VAD (barge-in detection)",
+                           "the barge-in clip was timed to land during the agent's answer; interruption_stats counted none",
+                           [f"interruption_stats: {json.dumps(s.interruptions)}"], _repro([s.scenario]), [s.scenario]))
     return out
 
 
@@ -152,7 +195,6 @@ def _fmt(x, f="{:.2f}"):
 
 def render(scores: list[CallScore], fs: list[Finding], run_dir: Path) -> str:
     srv = [t["total_ms"] for s in scores for t in s.server_latency if t["total_ms"] is not None]
-    cli = [c["latency_ms"] for s in scores for c in s.client_latency if c["latency_ms"] is not None]
     cost = sum(s.cost or 0 for s in scores)
     L = [f"# Run report: {run_dir.name}", "",
          f"{len(scores)} scripted web calls to one Bolna agent. Caller audio is synthetic speech (edge-tts); "
@@ -161,10 +203,9 @@ def render(scores: list[CallScore], fs: list[Finding], run_dir: Path) -> str:
          f"- Findings: {len(fs)} ({sum(f.severity == 'high' for f in fs)} high, {sum(f.severity == 'medium' for f in fs)} medium, "
          f"{sum(f.severity == 'low' for f in fs)} low)",
          f"- Server-side turn latency (caller end-of-speech → agent speech, from `/executions/{{id}}/debug`): "
-         f"p50 {_fmt(percentile(srv, 50), '{:.0f}')} ms, p95 {_fmt(percentile(srv, 95), '{:.0f}')} ms over {len(srv)} turns",
-         f"- Client-side turn latency (end of caller clip → agent audio in the browser): "
-         f"p50 {_fmt(percentile(cli, 50), '{:.0f}')} ms, p95 {_fmt(percentile(cli, 95), '{:.0f}')} ms over {len(cli)} turns",
-         f"- Total cost reported by the API: {cost:.2f} (`total_cost`, unit as returned)", "",
+         f"p50 {_fmt(percentile(srv, 50), '{:.0f}')} ms, p95 {_fmt(percentile(srv, 95), '{:.0f}')} ms over {len(srv)} turns"
+         f"{' (with this few turns, p95 is the slowest turn)' if 0 < len(srv) < 20 else ''}",
+         f"- Cost: {cost:.2f} cents (sum of `total_cost`; ${cost / 100:.2f})", "",
          "## Calls", "",
          "| scenario | status | termination | dur s | WER | CER | heard as | replies in caller lang | server p50 ms |",
          "|---|---|---|---|---|---|---|---|---|"]
@@ -188,9 +229,12 @@ def render(scores: list[CallScore], fs: list[Finding], run_dir: Path) -> str:
             L += [f"**{s.scenario}** — expected: {exp}.", "",
                   f"- ended: client `{s.end_reason_client}`, API termination_reason `{s.termination_reason}`, hangup_by `{s.hangup_by}`"]
             if s.kind == "interrupt":
-                L.append(f"- interrupted flag in transcript: {s.interrupted_flag}; "
-                         f"agent speaking when barge-in started: {[c['agent_speaking_at_start'] for c in s.client_latency]}")
-            L += [f"- agent: {_q(t, 220)} ({l})" for t, l in s.agent_replies] or ["- agent said nothing after the greeting"]
+                L.append(f"- Bolna interruption_stats: {json.dumps(s.interruptions)}")
+            if s.online_checks:
+                L.append(f"- agent asked \u201care you still there?\u201d {s.online_checks} time(s)")
+            if s.kind != "silence":
+                L += [f"- agent: {_q(t, 220)} ({l})" for t, l in s.agent_replies] or ["- no agent reply in the stored transcript"]
+            L += [f"- synthesized at {t:.1f} s but not in the stored transcript: {_q(x, 220)}" for t, x in s.missing_replies]
             L.append("")
     L += ["## Transcripts (what was said vs what Bolna heard)", ""]
     for s in scores:

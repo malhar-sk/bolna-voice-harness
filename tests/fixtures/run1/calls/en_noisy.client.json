@@ -1,0 +1,98 @@
+{
+ "events": [
+  {
+   "t": 272,
+   "type": "scenario",
+   "id": "en_noisy"
+  },
+  {
+   "t": 438,
+   "type": "noise-bed-on",
+   "snr_db": 10
+  },
+  {
+   "t": 439,
+   "type": "state-change",
+   "value": "connecting"
+  },
+  {
+   "t": 682,
+   "type": "getUserMedia",
+   "n": 1
+  },
+  {
+   "t": 682,
+   "type": "media-permission"
+  },
+  {
+   "t": 794,
+   "type": "getUserMedia",
+   "n": 2
+  },
+  {
+   "t": 2818,
+   "type": "state-change",
+   "value": "ringing"
+  },
+  {
+   "t": 2936,
+   "type": "state-change",
+   "value": "active"
+  },
+  {
+   "t": 2936,
+   "type": "call-start"
+  },
+  {
+   "t": 2937,
+   "type": "started",
+   "run_id": "aa8c744f-f314-44b9-a253-ce05540ca76b"
+  },
+  {
+   "t": 14422,
+   "type": "turn-played",
+   "index": 0
+  },
+  {
+   "t": 27344,
+   "type": "turn-played",
+   "index": 1
+  },
+  {
+   "t": 36385,
+   "type": "state-change",
+   "value": "ended"
+  },
+  {
+   "t": 36386,
+   "type": "call-end",
+   "reason": "local-hangup"
+  },
+  {
+   "t": 36387,
+   "type": "stopped-by-harness"
+  }
+ ],
+ "turns": [
+  {
+   "index": 0,
+   "text": "My internet has not been working since this morning.",
+   "trigger": "after_agent",
+   "start_ms": 9984,
+   "end_ms": 14422
+  },
+  {
+   "index": 1,
+   "text": "Which plans do you have under five hundred rupees?",
+   "trigger": "after_agent",
+   "start_ms": 23432,
+   "end_ms": 27344
+  }
+ ],
+ "run_id": "aa8c744f-f314-44b9-a253-ce05540ca76b",
+ "done": true,
+ "scenario": "en_noisy",
+ "wall_seconds": 36.3,
+ "console": [],
+ "placed_at": "2026-12-11T17:08:35.242912+00:00"
+}

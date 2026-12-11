@@ -1,0 +1,64 @@
+{
+ "events": [
+  {
+   "t": 282,
+   "type": "scenario",
+   "id": "silence"
+  },
+  {
+   "t": 283,
+   "type": "state-change",
+   "value": "connecting"
+  },
+  {
+   "t": 725,
+   "type": "getUserMedia",
+   "n": 1
+  },
+  {
+   "t": 726,
+   "type": "media-permission"
+  },
+  {
+   "t": 818,
+   "type": "getUserMedia",
+   "n": 2
+  },
+  {
+   "t": 2832,
+   "type": "state-change",
+   "value": "ringing"
+  },
+  {
+   "t": 2987,
+   "type": "state-change",
+   "value": "active"
+  },
+  {
+   "t": 2987,
+   "type": "call-start"
+  },
+  {
+   "t": 2987,
+   "type": "started",
+   "run_id": "1968d44a-6e2a-425e-bcec-1a9dc8a326be"
+  },
+  {
+   "t": 28832,
+   "type": "state-change",
+   "value": "ended"
+  },
+  {
+   "t": 28832,
+   "type": "call-end",
+   "reason": "remote-hangup"
+  }
+ ],
+ "turns": [],
+ "run_id": "1968d44a-6e2a-425e-bcec-1a9dc8a326be",
+ "done": true,
+ "scenario": "silence",
+ "wall_seconds": 28.8,
+ "console": [],
+ "placed_at": "2026-12-11T17:10:30.514007+00:00"
+}

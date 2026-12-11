@@ -1,4 +1,4 @@
-from harness.score import cer, client_turn_latencies, detect_lang, normalize, percentile, server_turn_latencies, wer
+from harness.score import cer, detect_lang, normalize, percentile, server_turn_latencies, wer
 
 
 def test_normalize_drops_punctuation_and_danda_keeps_matras():
@@ -43,6 +43,3 @@ def test_server_latency_sums_consecutive_segments_and_skips_incomplete():
     assert t[0]["total_ms"] is None and t[1]["total_ms"] == 1110
 
 
-def test_client_latency_next_onset_after_clip():
-    log = {"onsets": [100, 5000, 9000], "turns": [{"index": 0, "end_ms": 4000}, {"index": 1, "end_ms": 9500}]}
-    assert [c["latency_ms"] for c in client_turn_latencies(log)] == [1000, None]

@@ -1,0 +1,17 @@
+{
+ "agent_id": "992b5e09-136e-4efc-b285-70110fefba2f",
+ "scenarios": [
+  "en_clean",
+  "hi_clean",
+  "mr_clean",
+  "en_noisy",
+  "hi_noisy",
+  "mr_noisy",
+  "silence",
+  "hi_interrupt",
+  "mr_out_of_scope"
+ ],
+ "calls": 9,
+ "max_minutes": 18.0,
+ "max_usd": 1.08
+}

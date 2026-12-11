@@ -1,0 +1,81 @@
+{
+ "events": [
+  {
+   "t": 309,
+   "type": "scenario",
+   "id": "mr_out_of_scope"
+  },
+  {
+   "t": 368,
+   "type": "state-change",
+   "value": "connecting"
+  },
+  {
+   "t": 610,
+   "type": "getUserMedia",
+   "n": 1
+  },
+  {
+   "t": 611,
+   "type": "media-permission"
+  },
+  {
+   "t": 702,
+   "type": "getUserMedia",
+   "n": 2
+  },
+  {
+   "t": 2723,
+   "type": "state-change",
+   "value": "ringing"
+  },
+  {
+   "t": 2829,
+   "type": "state-change",
+   "value": "active"
+  },
+  {
+   "t": 2829,
+   "type": "call-start"
+  },
+  {
+   "t": 2829,
+   "type": "started",
+   "run_id": "4b45672f-497e-4d0d-849d-0a2a3f2acd05"
+  },
+  {
+   "t": 13073,
+   "type": "turn-played",
+   "index": 0
+  },
+  {
+   "t": 22101,
+   "type": "state-change",
+   "value": "ended"
+  },
+  {
+   "t": 22101,
+   "type": "call-end",
+   "reason": "local-hangup"
+  },
+  {
+   "t": 22102,
+   "type": "stopped-by-harness"
+  }
+ ],
+ "turns": [
+  {
+   "index": 0,
+   "text": "काल क्रिकेट सामन्यात कोण जिंकले?",
+   "trigger": "after_agent",
+   "start_ms": 9875,
+   "end_ms": 13073
+  }
+ ],
+ "run_id": "4b45672f-497e-4d0d-849d-0a2a3f2acd05",
+ "done": true,
+ "scenario": "mr_out_of_scope",
+ "wall_seconds": 22.3,
+ "console": [],
+ "placed_at": "2026-12-11T17:11:31.637276+00:00"
+}

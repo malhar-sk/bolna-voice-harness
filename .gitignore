@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 api_key
 .env
+# call runs: keep only the published example report
+runs/*
+!runs/run1/
+runs/run1/*
+!runs/run1/REPORT.md
+!runs/run1/results.sqlite

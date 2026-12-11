@@ -1,0 +1,93 @@
+{
+ "events": [
+  {
+   "t": 310,
+   "type": "scenario",
+   "id": "en_clean"
+  },
+  {
+   "t": 377,
+   "type": "state-change",
+   "value": "connecting"
+  },
+  {
+   "t": 615,
+   "type": "getUserMedia",
+   "n": 1
+  },
+  {
+   "t": 616,
+   "type": "media-permission"
+  },
+  {
+   "t": 708,
+   "type": "getUserMedia",
+   "n": 2
+  },
+  {
+   "t": 2733,
+   "type": "state-change",
+   "value": "ringing"
+  },
+  {
+   "t": 2828,
+   "type": "state-change",
+   "value": "active"
+  },
+  {
+   "t": 2828,
+   "type": "call-start"
+  },
+  {
+   "t": 2829,
+   "type": "started",
+   "run_id": "d7026be7-69c4-4f6f-9937-07dd1fdb13dc"
+  },
+  {
+   "t": 14293,
+   "type": "turn-played",
+   "index": 0
+  },
+  {
+   "t": 27222,
+   "type": "turn-played",
+   "index": 1
+  },
+  {
+   "t": 36286,
+   "type": "state-change",
+   "value": "ended"
+  },
+  {
+   "t": 36287,
+   "type": "call-end",
+   "reason": "local-hangup"
+  },
+  {
+   "t": 36288,
+   "type": "stopped-by-harness"
+  }
+ ],
+ "turns": [
+  {
+   "index": 0,
+   "text": "My internet has not been working since this morning.",
+   "trigger": "after_agent",
+   "start_ms": 9854,
+   "end_ms": 14293
+  },
+  {
+   "index": 1,
+   "text": "Which plans do you have under five hundred rupees?",
+   "trigger": "after_agent",
+   "start_ms": 23316,
+   "end_ms": 27222
+  }
+ ],
+ "run_id": "d7026be7-69c4-4f6f-9937-07dd1fdb13dc",
+ "done": true,
+ "scenario": "en_clean",
+ "wall_seconds": 36.4,
+ "console": [],
+ "placed_at": "2026-12-11T17:06:33.149808+00:00"
+}

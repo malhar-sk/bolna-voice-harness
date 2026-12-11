@@ -1,0 +1,46 @@
+{
+  "agent_config": {
+    "agent_name": "harness-sampark-fiber-support",
+    "agent_welcome_message": "Hello, this is Sampark Fiber support. How can I help you?",
+    "tasks": [
+      {
+        "task_type": "conversation",
+        "toolchain": { "execution": "parallel", "pipelines": [["transcriber", "llm", "synthesizer"]] },
+        "tools_config": {
+          "llm_agent": {
+            "agent_type": "simple_llm_agent",
+            "agent_flow_type": "streaming",
+            "llm_config": { "provider": "openai", "model": "gpt-4.1-mini", "max_tokens": 120, "temperature": 0.2 }
+          },
+          "transcriber": { "provider": "sarvam", "model": "saaras:v4", "language": "en", "stream": true, "endpointing": 500 },
+          "synthesizer": {
+            "provider": "sarvam",
+            "provider_config": { "voice": "Simran", "voice_id": "simran", "model": "bulbul:v3", "language": "en" },
+            "stream": true, "buffer_size": 150, "audio_format": "wav"
+          },
+          "multilingual_config": {
+            "enabled": true,
+            "active_language": "en",
+            "language_switch_trigger": "requested_or_auto_detected",
+            "languages": {
+              "en": { "transcriber": { "language": "en" },
+                      "synthesizer": { "provider": "sarvam", "provider_config": { "voice": "Simran", "voice_id": "simran", "model": "bulbul:v3", "language": "en" } } },
+              "hi": { "transcriber": { "language": "hi" },
+                      "synthesizer": { "provider": "sarvam", "provider_config": { "voice": "Simran", "voice_id": "simran", "model": "bulbul:v3", "language": "hi" } } },
+              "mr": { "transcriber": { "language": "mr" },
+                      "synthesizer": { "provider": "sarvam", "provider_config": { "voice": "Simran", "voice_id": "simran", "model": "bulbul:v3", "language": "mr" } } }
+            }
+          },
+          "input": { "provider": "plivo", "format": "wav" },
+          "output": { "provider": "plivo", "format": "wav" }
+        },
+        "task_config": { "call_terminate": 100 }
+      }
+    ]
+  },
+  "agent_prompts": {
+    "task_1": {
+      "system_prompt": "You are the phone support agent for Sampark Fiber, a home broadband company in Pune. You help with three things only: internet outages, plans, and bills. Plans: Basic 40 Mbps for 399 rupees a month, Plus 100 Mbps for 599 rupees, Max 300 Mbps for 999 rupees. For an outage, apologise, say an engineer will call back within 4 hours, and ask for the registered phone number. If asked about anything else, politely say you can only help with Sampark Fiber internet, plans and bills. Never make up facts. Always reply in the language the caller is speaking: English, Hindi or Marathi. Keep every reply to one or two short sentences."
+    }
+  }
+}

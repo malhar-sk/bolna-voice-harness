@@ -1,0 +1,453 @@
+{
+ "execution_id": "aa8c744f-f314-44b9-a253-ce05540ca76b",
+ "unavailable": {},
+ "execution": {
+  "id": "aa8c744f-f314-44b9-a253-ce05540ca76b",
+  "agent_id": "992b5e09-136e-4efc-b285-70110fefba2f",
+  "agent_version_id": "e86ddae4-7a1d-41b7-b071-b0ab8114d37e",
+  "status": "completed",
+  "provider": "web-call",
+  "created_at": "2026-12-11T17:08:00.206870+00:00",
+  "initiated_at": "2026-12-11T17:08:00.206842",
+  "conversation_duration": 32.8,
+  "total_cost": 5.5,
+  "cost_breakdown": {
+   "llm": 0.068,
+   "network": 0.0,
+   "platform": 2.0,
+   "synthesizer": 1.2,
+   "transcriber": 0.311,
+   "llm_breakdown": {
+    "hangup": 0,
+    "routing": 0,
+    "analytics": 0,
+    "voicemail": 0,
+    "extraction": 0,
+    "conversation": 0.068,
+    "summarization": 0
+   },
+   "total_cost_to_deduct": 3.921,
+   "synthesizer_breakdown": {
+    "conversation": 1.2,
+    "welcome_message": 0
+   },
+   "transcriber_breakdown": {
+    "analytics": 0,
+    "conversation": 0.311
+   }
+  },
+  "usage_breakdown": {
+   "llmModel": {
+    "gpt-4.1-mini": {
+     "input": 1428,
+     "output": 65
+    }
+   },
+   "voice_id": "simran",
+   "llmTokens": 0,
+   "provider_source": {
+    "llm": "bolna",
+    "synthesizer": "bolna",
+    "transcriber": "bolna"
+   },
+   "synthesizer_model": "bulbul:v3",
+   "transcriber_model": "saaras:v4",
+   "llm_usage_breakdown": {
+    "hangup": null,
+    "analytics": null,
+    "extraction": null,
+    "disposition": {
+     "input": 0,
+     "model": null,
+     "output": 0,
+     "reasoning": 0,
+     "cached_tokens": 0,
+     "llm_key_source": []
+    },
+    "conversation": {
+     "input": 1428,
+     "model": "gpt-4.1-mini",
+     "output": 65,
+     "provider": "openai",
+     "service_tier": null,
+     "routing_target": null,
+     "provider_connected": false
+    },
+    "summarization": null
+   },
+   "synthesizer_provider": "sarvam",
+   "transcriber_duration": 33.36,
+   "transcriber_language": "en",
+   "transcriber_provider": "sarvam",
+   "synthesizer_characters": 300,
+   "synthesizer_usage_breakdown": {
+    "provider_connected": false,
+    "welcome_message_cache": true,
+    "conversation_characters": 300,
+    "welcome_message_characters": 0
+   },
+   "transcriber_usage_breakdown": {
+    "provider_connected": false,
+    "transcriber_duration": 33.36
+   },
+   "voicemail_detection_enabled": false,
+   "endpointing": 500,
+   "incremental_delay": 900,
+   "buffer_size": 150,
+   "hangup_after_silence": 20,
+   "check_if_user_online": true,
+   "trigger_user_online_message_after": 10
+  },
+  "telephony_data": {
+   "duration": 32.8,
+   "to_number": null,
+   "from_number": null,
+   "recording_url": "<removed>",
+   "hosted_telephony": true,
+   "provider_call_id": "<removed>",
+   "call_type": "outbound",
+   "provider": "web-call",
+   "hangup_by": "Recipient",
+   "hangup_reason": "Normal hangup",
+   "hangup_provider_code": null,
+   "ring_duration": null,
+   "post_dial_delay": null,
+   "to_number_carrier": null
+  },
+  "latency_data": {
+   "stream_id": 386.05884,
+   "time_to_first_audio": 386.48633,
+   "region": "in",
+   "transcriber": {
+    "time_to_connect": 41,
+    "turns": []
+   },
+   "llm": {
+    "time_to_connect": null,
+    "turns": [
+     {
+      "time_to_first_token": 389.63743,
+      "time_to_last_token": 701.29442,
+      "turn": 1
+     },
+     {
+      "time_to_first_token": 376.35449,
+      "time_to_last_token": 678.15824,
+      "turn": 2
+     },
+     {
+      "time_to_first_token": 381.44208,
+      "time_to_last_token": 596.98635,
+      "turn": 3
+     }
+    ]
+   },
+   "synthesizer": {
+    "time_to_connect": 47,
+    "turns": [
+     {
+      "time_to_first_token": 3,
+      "time_to_last_token": 1075,
+      "turn": 1
+     },
+     {
+      "time_to_first_token": 155,
+      "time_to_last_token": 1223,
+      "turn": 2
+     },
+     {
+      "time_to_first_token": 155,
+      "time_to_last_token": 1028,
+      "turn": 3
+     }
+    ]
+   },
+   "rag": null,
+   "interruption_stats": {
+    "user_speaking_ms": 3,
+    "agent_speaking_ms": 16281,
+    "total_interruptions": 1,
+    "talk_to_listen_ratio": 100.0,
+    "barge_in_recovery_rate": 100.0,
+    "barge_in_recovery_count": 1,
+    "longest_agent_monologue_ms": 6408,
+    "agent_interrupted_user_count": 0,
+    "user_interrupted_agent_count": 1
+   }
+  },
+  "context_details": {
+   "recipient_data": {
+    "harness_scenario": "en_noisy"
+   }
+  },
+  "retry_count": 0
+ },
+ "progression": {
+  "call_start_at": "2026-12-11T17:08:03.190514+00:00",
+  "turns": [
+   {
+    "sequence_id": 1,
+    "turn_id": 1,
+    "asr_end_to_user_end_ms": 235.09,
+    "llm_start_to_asr_end_ms": 1.92,
+    "llm_duration_ms": 701.2944179922342,
+    "tts_start_to_llm_end_ms": 1.24,
+    "tts_start_to_llm_start_ms": 702.53,
+    "agent_speech_to_tts_start_ms": 217.95,
+    "agent_speech_to_tts_first_audio_ms": 214.95
+   },
+   {
+    "sequence_id": 2,
+    "turn_id": 2,
+    "asr_end_to_user_end_ms": 321.18,
+    "llm_start_to_asr_end_ms": 4.27,
+    "llm_duration_ms": 678.1582439988852,
+    "tts_start_to_llm_end_ms": 1.45,
+    "tts_start_to_llm_start_ms": 679.61,
+    "agent_speech_to_tts_start_ms": 261.51,
+    "agent_speech_to_tts_first_audio_ms": 106.51
+   },
+   {
+    "sequence_id": 3,
+    "turn_id": 3,
+    "asr_end_to_user_end_ms": 304.44,
+    "llm_start_to_asr_end_ms": 2.06,
+    "llm_duration_ms": 596.986352995038,
+    "tts_start_to_llm_end_ms": 1.19,
+    "tts_start_to_llm_start_ms": 598.18,
+    "agent_speech_to_tts_start_ms": 313.2,
+    "agent_speech_to_tts_first_audio_ms": 158.2
+   }
+  ],
+  "transcript": [
+   {
+    "kind": "message",
+    "role": "agent",
+    "text": "Hello, this is Sampark Fiber support. How can I help you?"
+   },
+   {
+    "kind": "message",
+    "asr_turn_id": 1,
+    "role": "user",
+    "text": "My internet.",
+    "interrupted": false
+   },
+   {
+    "kind": "message",
+    "sequence_id": 1,
+    "role": "agent",
+    "text": "Sorry to hear that."
+   },
+   {
+    "kind": "message",
+    "asr_turn_id": 2,
+    "role": "user",
+    "text": "Net has not been working since this morning.",
+    "interrupted": false
+   },
+   {
+    "kind": "message",
+    "sequence_id": 2,
+    "role": "agent",
+    "text": "Apologies for the inconvenience. Please provide your registered phone number; an engineer will call you back within 4 hours."
+   },
+   {
+    "kind": "message",
+    "asr_turn_id": 3,
+    "role": "user",
+    "text": "Which plans do you have under five hundred rupees?",
+    "interrupted": false
+   },
+   {
+    "kind": "message",
+    "sequence_id": 3,
+    "role": "agent",
+    "text": "We have the Basic plan with 40 Mbps speed for 399 rupees a month."
+   },
+   {
+    "kind": "event",
+    "ts_ms": 32813.79,
+    "ts": "2026-12-11T17:08:36.004304+00:00",
+    "label": "Participant disconnected"
+   }
+  ]
+ },
+ "logs": [
+  {
+   "created_at": "2026-12-11 17:08:03.576953",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Hello, this is Sampark Fiber support. How can I help you?"
+  },
+  {
+   "created_at": "2026-12-11 17:08:10.984100",
+   "component": "transcriber",
+   "type": "response",
+   "provider": "sarvam",
+   "data": "My internet.",
+   "latency": 7.3703155517578125
+  },
+  {
+   "created_at": "2026-12-11 17:08:10.984873",
+   "component": "llm",
+   "type": "request",
+   "provider": "gpt-4.1-mini",
+   "data": "system: \n## Agent Prompt:\n\nYou are the phone support agent for Sampark Fiber, a home broadband company in Pune. You help with three things only: internet outages, plans, and bills. Plans: Basic 40 Mbps for 399 rupees a month, Plus 100 Mbps for 599 rupees, Max 300 Mbps for 999 rupees. For an outage, apologise, say an engineer will call back within 4 hours, and ask for the registered phone number. If asked about anything else, politely say you can only help with Sampark Fiber internet, plans and bills. Never make up facts. Always reply in the language the caller is speaking: English, Hindi or Marathi. Keep every reply to one or two short sentences.\n\n## Call information:\n\n### Variables:\nagent_id is \"992b5e09-136e-4efc-b285-70110fefba2f\"\nexecution_id is \"aa8c744f-f314-44b9-a253-ce05540ca76b\"\n\n### Today Current Date and Time:\n Friday, December 11, 2026 at 09:08:03 AM local time in the America/Los_Angeles timezone. Use this information to ensure all time-related responses are accurate and contextually relevant based on the user's location.\n\n\n## Transcript:\n\n\n## Language note:\nThe user is now speaking English ('en'). From this point onward, respond only in English, regardless of the language used earlier in the conversation or elsewhere in this prompt. This instruction overrides all other language preferences, language-selection rules, and multilingual script variants. For the remainder of the call, use only the English version of every question, FAQ, sample response, objection-handling response, and closing line. If a English version is not provided, translate the available version into clear, natural English while preserving its exact meaning. Never translate or alter proper nouns, brand names, alphanumeric identifiers, digits, codes, or lines these instructions mark as verbatim/legal — read those exactly as written; they are language-neutral.\nassistant: Hello, this is Sampark Fiber support. How can I help you?\nuser: My internet.\n"
+  },
+  {
+   "created_at": "2026-12-11 17:08:11.285693",
+   "component": "llm_language_switch",
+   "type": "request",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"transcript\": \"My Internet\", \"available_languages\": [\"en\", \"hi\", \"mr\"]}"
+  },
+  {
+   "created_at": "2026-12-11 17:08:11.581324",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"detected_language\": \"en\", \"detection_confidence\": 0.94, \"target_language\": null, \"target_confidence\": 0.0, \"explicit_request\": false, \"reasoning\": \"jev: short acknowledgement, stay\"}",
+   "latency": 0.295631
+  },
+  {
+   "created_at": "2026-12-11 17:08:11.686620",
+   "component": "llm",
+   "type": "response",
+   "provider": "gpt-4.1-mini",
+   "data": " Sorry to hear that. Please provide your registered phone number; an engineer will call you back within 4 hours.",
+   "latency": 0.389637
+  },
+  {
+   "created_at": "2026-12-11 17:08:11.687343",
+   "component": "synthesizer",
+   "type": "request",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Sorry to hear that. Please provide your registered phone number; an engineer will call you back within 4 hours."
+  },
+  {
+   "created_at": "2026-12-11 17:08:11.852604",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Sorry to hear that. Please provide your registered phone number; an engineer will call you back within 4 hours.",
+   "latency": 0.002815345003909897
+  },
+  {
+   "created_at": "2026-12-11 17:08:13.393426",
+   "component": "transcriber",
+   "type": "response",
+   "provider": "sarvam",
+   "data": "Net has not been working since this morning.",
+   "latency": 2.1850072020024527
+  },
+  {
+   "created_at": "2026-12-11 17:08:13.394385",
+   "component": "llm",
+   "type": "request",
+   "provider": "gpt-4.1-mini",
+   "data": "assistant: Sorry to hear that.\nuser: Net has not been working since this morning.\n",
+   "data_shared_prefix_chars": 1959
+  },
+  {
+   "created_at": "2026-12-11 17:08:13.694415",
+   "component": "llm_language_switch",
+   "type": "request",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"transcript\": \"Net has not been working since this morning.\", \"available_languages\": [\"en\", \"hi\", \"mr\"]}"
+  },
+  {
+   "created_at": "2026-12-11 17:08:13.978843",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"detected_language\": \"en\", \"detection_confidence\": 0.96, \"target_language\": null, \"target_confidence\": 0.0, \"explicit_request\": false, \"reasoning\": \"jev: speaking the active language\"}",
+   "latency": 0.284428
+  },
+  {
+   "created_at": "2026-12-11 17:08:14.073172",
+   "component": "llm",
+   "type": "response",
+   "provider": "gpt-4.1-mini",
+   "data": " Apologies for the inconvenience. Please provide your registered phone number; an engineer will call you back within 4 hours.",
+   "latency": 0.376354
+  },
+  {
+   "created_at": "2026-12-11 17:08:14.073914",
+   "component": "synthesizer",
+   "type": "request",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Apologies for the inconvenience. Please provide your registered phone number; an engineer will call you back within 4 hours."
+  },
+  {
+   "created_at": "2026-12-11 17:08:14.231068",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Apologies for the inconvenience. Please provide your registered phone number; an engineer will call you back within 4 hours.",
+   "latency": 0.1554553690002649
+  },
+  {
+   "created_at": "2026-12-11 17:08:26.373238",
+   "component": "transcriber",
+   "type": "response",
+   "provider": "sarvam",
+   "data": "Which plans do you have under five hundred rupees?",
+   "latency": 2.8023553189996164
+  },
+  {
+   "created_at": "2026-12-11 17:08:26.374078",
+   "component": "llm",
+   "type": "request",
+   "provider": "gpt-4.1-mini",
+   "data": "assistant:  Apologies for the inconvenience. Please provide your registered phone number; an engineer will call you back within 4 hours.\nuser: Which plans do you have under five hundred rupees?\n",
+   "data_shared_prefix_chars": 2041
+  },
+  {
+   "created_at": "2026-12-11 17:08:26.674053",
+   "component": "llm_language_switch",
+   "type": "request",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"transcript\": \"Which plans do you have under five hundred rupees?\", \"available_languages\": [\"en\", \"hi\", \"mr\"]}"
+  },
+  {
+   "created_at": "2026-12-11 17:08:26.934426",
+   "component": "llm_language_switch",
+   "type": "response",
+   "provider": "typesafe/jev-1.13.0",
+   "data": "{\"detected_language\": \"en\", \"detection_confidence\": 0.98, \"target_language\": null, \"target_confidence\": 0.0, \"explicit_request\": false, \"reasoning\": \"jev: speaking the active language\"}",
+   "latency": 0.260373
+  },
+  {
+   "created_at": "2026-12-11 17:08:26.971396",
+   "component": "llm",
+   "type": "response",
+   "provider": "gpt-4.1-mini",
+   "data": " We have the Basic plan with 40 Mbps speed for 399 rupees a month.",
+   "latency": 0.381442
+  },
+  {
+   "created_at": "2026-12-11 17:08:26.972160",
+   "component": "synthesizer",
+   "type": "request",
+   "provider": "sarvam/bulbul:v3",
+   "data": "We have the Basic plan with 40 Mbps speed for 399 rupees a month."
+  },
+  {
+   "created_at": "2026-12-11 17:08:27.128517",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "We have the Basic plan with 40 Mbps speed for 399 rupees a month.",
+   "latency": 0.1546593169987318
+  },
+  {
+   "created_at": null,
+   "component": "webhook",
+   "type": "response",
+   "provider": "bolna",
+   "status": "not_configured",
+   "data": []
+  }
+ ]
+}

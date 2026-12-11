@@ -1,0 +1,227 @@
+{
+ "execution_id": "1968d44a-6e2a-425e-bcec-1a9dc8a326be",
+ "unavailable": {},
+ "execution": {
+  "id": "1968d44a-6e2a-425e-bcec-1a9dc8a326be",
+  "agent_id": "992b5e09-136e-4efc-b285-70110fefba2f",
+  "agent_version_id": "e86ddae4-7a1d-41b7-b071-b0ab8114d37e",
+  "status": "completed",
+  "provider": "web-call",
+  "created_at": "2026-12-11T17:10:02.956255+00:00",
+  "initiated_at": "2026-12-11T17:10:02.956235",
+  "conversation_duration": 24.1,
+  "total_cost": 1.75,
+  "cost_breakdown": {
+   "llm": 0,
+   "network": 0.0,
+   "platform": 1.0,
+   "synthesizer": 0.096,
+   "transcriber": 0.002,
+   "llm_breakdown": {
+    "hangup": 0,
+    "routing": 0,
+    "analytics": 0,
+    "voicemail": 0,
+    "extraction": 0,
+    "conversation": 0,
+    "summarization": 0
+   },
+   "total_cost_to_deduct": 1.652,
+   "synthesizer_breakdown": {
+    "conversation": 0.096,
+    "welcome_message": 0
+   },
+   "transcriber_breakdown": {
+    "analytics": 0,
+    "conversation": 0.002
+   }
+  },
+  "usage_breakdown": {
+   "llmModel": {
+    "gpt-4.1-mini": {
+     "input": 0,
+     "output": 0
+    }
+   },
+   "voice_id": "simran",
+   "llmTokens": 0,
+   "provider_source": {
+    "llm": "bolna",
+    "synthesizer": "bolna",
+    "transcriber": "bolna"
+   },
+   "synthesizer_model": "bulbul:v3",
+   "transcriber_model": "saaras:v4",
+   "llm_usage_breakdown": {
+    "hangup": null,
+    "analytics": null,
+    "extraction": null,
+    "disposition": {
+     "input": 0,
+     "model": null,
+     "output": 0,
+     "reasoning": 0,
+     "cached_tokens": 0,
+     "llm_key_source": []
+    },
+    "conversation": {
+     "input": 0,
+     "model": "gpt-4.1-mini",
+     "output": 0,
+     "provider": "openai",
+     "service_tier": null,
+     "routing_target": null,
+     "provider_connected": false
+    },
+    "summarization": null
+   },
+   "synthesizer_provider": "sarvam",
+   "transcriber_duration": 0.2,
+   "transcriber_language": "en",
+   "transcriber_provider": "sarvam",
+   "synthesizer_characters": 24,
+   "synthesizer_usage_breakdown": {
+    "provider_connected": false,
+    "welcome_message_cache": true,
+    "conversation_characters": 24,
+    "welcome_message_characters": 0
+   },
+   "transcriber_usage_breakdown": {
+    "provider_connected": false,
+    "transcriber_duration": 0.2
+   },
+   "voicemail_detection_enabled": false,
+   "endpointing": 500,
+   "incremental_delay": 900,
+   "buffer_size": 150,
+   "hangup_after_silence": 20,
+   "check_if_user_online": true,
+   "trigger_user_online_message_after": 10
+  },
+  "telephony_data": {
+   "duration": 24.1,
+   "to_number": null,
+   "from_number": null,
+   "recording_url": "<removed>",
+   "hosted_telephony": true,
+   "provider_call_id": "<removed>",
+   "call_type": "outbound",
+   "provider": "web-call",
+   "hangup_by": "Agent",
+   "hangup_reason": "Normal hangup",
+   "hangup_provider_code": null,
+   "ring_duration": null,
+   "post_dial_delay": null,
+   "to_number_carrier": null
+  },
+  "latency_data": {
+   "stream_id": 54.2561,
+   "time_to_first_audio": 54.67188,
+   "region": "in",
+   "transcriber": {
+    "time_to_connect": 33,
+    "turns": []
+   },
+   "llm": {
+    "time_to_connect": null,
+    "turns": []
+   },
+   "synthesizer": {
+    "time_to_connect": 37,
+    "turns": [
+     {
+      "time_to_first_token": 4,
+      "time_to_last_token": 317,
+      "turn": -1
+     }
+    ]
+   },
+   "rag": null,
+   "interruption_stats": {
+    "user_speaking_ms": 0,
+    "agent_speaking_ms": 4455,
+    "total_interruptions": 0,
+    "talk_to_listen_ratio": 100.0,
+    "barge_in_recovery_rate": null,
+    "barge_in_recovery_count": 0,
+    "longest_agent_monologue_ms": 3072,
+    "agent_interrupted_user_count": 0,
+    "user_interrupted_agent_count": 0
+   }
+  },
+  "context_details": {
+   "recipient_data": {
+    "harness_scenario": "silence"
+   }
+  },
+  "retry_count": 0
+ },
+ "progression": {
+  "call_start_at": "2026-12-11T17:10:05.594031+00:00",
+  "turns": [],
+  "transcript": [
+   {
+    "kind": "message",
+    "role": "agent",
+    "text": "Hello, this is Sampark Fiber support. How can I help you?"
+   },
+   {
+    "kind": "message",
+    "message_category": "is_user_online_message",
+    "sequence_id": -1,
+    "role": "agent",
+    "text": "Hey, are you still there"
+   },
+   {
+    "kind": "event",
+    "ts_ms": 24058.04,
+    "ts": "2026-12-11T17:10:29.652071+00:00",
+    "label": "Hangup decided"
+   },
+   {
+    "kind": "event",
+    "ts_ms": 24058.04,
+    "ts": "2026-12-11T17:10:29.652071+00:00",
+    "label": "Hangup queued"
+   },
+   {
+    "kind": "event",
+    "ts_ms": 24062.82,
+    "ts": "2026-12-11T17:10:29.656851+00:00",
+    "label": "Participant disconnected"
+   }
+  ]
+ },
+ "logs": [
+  {
+   "created_at": "2026-12-11 17:10:05.648657",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Hello, this is Sampark Fiber support. How can I help you?"
+  },
+  {
+   "created_at": "2026-12-11 17:10:19.651288",
+   "component": "synthesizer",
+   "type": "request",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Hey, are you still there"
+  },
+  {
+   "created_at": "2026-12-11 17:10:19.818477",
+   "component": "synthesizer",
+   "type": "response",
+   "provider": "sarvam/bulbul:v3",
+   "data": "Hey, are you still there",
+   "latency": 0.00357052699837368
+  },
+  {
+   "created_at": null,
+   "component": "webhook",
+   "type": "response",
+   "provider": "bolna",
+   "status": "not_configured",
+   "data": []
+  }
+ ]
+}
