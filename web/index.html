@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bolna-voice-harness caller</title>
+<!-- Bolna Web Call SDK, pinned to the version the harness was built against -->
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-web-call.min.js"></script>
+</head>
+<body>
+<button id="start">start</button>
+<pre id="out"></pre>
+<script>
+/*
+ * Scripted caller. The SDK asks for the microphone with getUserMedia; we answer with a WebAudio stream
+ * instead of a real or fake-file mic, so the caller can react to the agent: each turn is played when the
+ * agent has finished speaking ("after_agent") or a set time after it starts speaking ("barge_in").
+ * The agent's speech is detected from the SDK's own `volume-level` event (0..1, ~10/s).
+ * Everything is logged with page-relative timestamps (ms) into window.__log.
+ */
+const VOL_T = 0.02;          // agent counts as speaking above this volume level
+const QUIET_MS = 1200;       // agent counts as done after this much quiet
+const FIRST_AUDIO_WAIT_MS = 15000, MAX_CALL_MS = 100000, TAIL_MS = 20000;
+const log = window.__log = { events: [], volume: [], turns: [], run_id: null, done: false };
+const t0 = performance.now(), now = () => Math.round(performance.now() - t0);
+const ev = (type, data) => { log.events.push({ t: now(), type, ...(data || {}) }); document.getElementById("out").textContent += type + "\n"; };
+
+const scenarioId = new URLSearchParams(location.search).get("scenario");
+const ctx = new AudioContext({ sampleRate: 48000 });
+const dest = ctx.createMediaStreamDestination();
+const origGUM = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+navigator.mediaDevices.getUserMedia = async (c) => (c && c.audio ? dest.stream : origGUM(c));
+
+async function loadBuf(name) {
+  const r = await fetch("/audio/" + name);
+  return ctx.decodeAudioData(await r.arrayBuffer());
+}
+function play(buf, loop = false, gain = 1) {
+  const src = ctx.createBufferSource(); src.buffer = buf; src.loop = loop;
+  const g = ctx.createGain(); g.gain.value = gain; src.connect(g).connect(dest); src.start();
+  return new Promise((res) => { src.onended = res; if (loop) res(); });
+}
+
+// Agent speech tracking from volume-level
+let speaking = false, lastLoud = -1, onsets = [];
+function onVolume(v) {
+  const t = now(); log.volume.push([t, Math.round(v * 1000) / 1000]);
+  if (v > VOL_T) { if (!speaking) { speaking = true; onsets.push(t); } lastLoud = t; }
+  else if (speaking && t - lastLoud > QUIET_MS) { speaking = false; }
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function until(pred, timeoutMs) {
+  const end = now() + timeoutMs;
+  while (now() < end) { if (pred()) return true; await sleep(50); }
+  return false;
+}
+let ended = false;
+const waitAgentDone = async (sinceT, timeoutMs) => {
+  // agent must start speaking after sinceT, then go quiet
+  const started = await until(() => ended || onsets.some((o) => o >= sinceT), timeoutMs);
+  if (!started || ended) return { agent_spoke: false };
+  await until(() => ended || !speaking, timeoutMs);
+  return { agent_spoke: true };
+};
+
+async function run() {
+  const sc = await (await fetch("/scenario/" + scenarioId)).json();
+  ev("scenario", { id: sc.id });
+  const bufs = [];
+  const base = sc.id.replace("_noisy", "_clean");
+  for (let i = 0; i < sc.turns.length; i++) bufs.push(await loadBuf(`${base}_t${i + 1}.wav`));
+  const Ctor = window.BolnaWebCall && (window.BolnaWebCall.BolnaWebCall || window.BolnaWebCall);
+  const call = new Ctor({ sessionUrl: "/api/bolna-session", userData: { harness_scenario: sc.id } });
+  ["state-change", "media-permission", "call-start", "call-end", "error"].forEach((n) =>
+    call.on(n, (p) => ev(n, p === undefined ? {} : (typeof p === "object" ? JSON.parse(JSON.stringify(p, (k, v) => k === "cause" ? String(v) : v)) : { value: p }))));
+  call.on("volume-level", onVolume);
+  call.on("call-end", () => { ended = true; });
+  const callStartT = now();
+  await ctx.resume();
+  if (sc.noise_snr_db !== null) { play(await loadBuf(`${sc.id}_noise.wav`), true); ev("noise-bed-on", { snr_db: sc.noise_snr_db }); }
+  try { await call.start(); } catch (e) { ev("start-rejected", { code: e.code, message: String(e.message || e) }); log.done = true; return; }
+  log.run_id = call.getRunId ? call.getRunId() : null;
+  ev("started", { run_id: log.run_id });
+  const deadline = callStartT + MAX_CALL_MS;
+
+  if (sc.kind === "silence") {
+    await until(() => ended, sc.hold_s * 1000);
+  } else {
+    let lastEnd = now() - 1;
+    // greeting: wait for the agent's welcome message to finish (or give up and speak)
+    const greet = await waitAgentDone(0, FIRST_AUDIO_WAIT_MS);
+    ev("greeting", greet);
+    for (let i = 0; i < sc.turns.length && !ended && now() < deadline; i++) {
+      const turn = sc.turns[i];
+      if (turn.trigger === "barge_in") {
+        const ok = await until(() => ended || onsets.some((o) => o > lastEnd), FIRST_AUDIO_WAIT_MS);
+        ev("barge-in-wait", { agent_started: ok && !ended });
+        await sleep(turn.delay_ms);
+      } else if (i > 0) {
+        ev("wait-agent", await waitAgentDone(lastEnd, 30000));
+      }
+      if (ended) break;
+      const start = now();
+      await play(bufs[i]);
+      lastEnd = now();
+      log.turns.push({ index: i, text: turn.text, trigger: turn.trigger, start_ms: start, end_ms: lastEnd, agent_speaking_at_start: speaking });
+      ev("turn-played", { index: i });
+    }
+    // tail: let the agent answer the last turn
+    const tail = await waitAgentDone(lastEnd, TAIL_MS);
+    ev("tail", tail);
+  }
+  log.onsets = onsets;
+  if (!ended) { await call.stop(); ev("stopped-by-harness"); }
+  await until(() => ended, 5000);
+  log.done = true;
+}
+document.getElementById("start").onclick = () => run().catch((e) => { ev("harness-error", { message: String(e) }); log.done = true; });
+</script>
+</body>
+</html>

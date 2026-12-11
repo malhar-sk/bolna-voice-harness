@@ -1,0 +1,5 @@
+# running calls and making audio; the offline tests need only pytest
+playwright==1.66.0
+numpy
+edge-tts
+pytest

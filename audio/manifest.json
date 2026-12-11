@@ -1,0 +1,59 @@
+{
+ "note": "SYNTHETIC SPEECH (edge-tts) and seeded pink noise; see harness/make_audio.py",
+ "sample_rate": 48000,
+ "voices": {
+  "en": "en-IN-PrabhatNeural",
+  "hi": "hi-IN-MadhurNeural",
+  "mr": "mr-IN-ManoharNeural"
+ },
+ "files": {
+  "en_clean_t1.wav": {
+   "seconds": 4.44,
+   "sha256": "a210dfa44a0627ff60000ae83f2866db06c5ed411c78f4baca2c3bb2deb97044"
+  },
+  "en_clean_t2.wav": {
+   "seconds": 3.91,
+   "sha256": "d10a33ee0628d7bfe5d7fc1026ae5ce65ea75d83bff0579ba2302d4f801acbaa"
+  },
+  "en_noisy_noise.wav": {
+   "seconds": 20.0,
+   "sha256": "442b8b783f62b73d9aef1ecebb29ef154a478958cb1fc48d71502b2099d2eda5"
+  },
+  "hi_clean_t1.wav": {
+   "seconds": 4.58,
+   "sha256": "841e57aef79c35be6c7c3d682e6ff92fbb2aaf0deb439f10fb902aaf1555a840"
+  },
+  "hi_clean_t2.wav": {
+   "seconds": 4.22,
+   "sha256": "97c19d8ba32e34516a38f9ef7c81c9d9106641eae6e4405c7e51c9db5ff8110e"
+  },
+  "hi_interrupt_t1.wav": {
+   "seconds": 4.63,
+   "sha256": "5fdb29c60f4b1b564f46a4610db2786376a65dbaf8954e0f82f7962e6a8a00fa"
+  },
+  "hi_interrupt_t2.wav": {
+   "seconds": 3.77,
+   "sha256": "675ee341c93d7dc9dfa0158617e558ba750aee6914bb4178e8708efdfb8e20ed"
+  },
+  "hi_noisy_noise.wav": {
+   "seconds": 20.0,
+   "sha256": "81d879c58063572a9145de78b64361377611219cbf86bf70712d4474ebce1cb7"
+  },
+  "mr_clean_t1.wav": {
+   "seconds": 4.13,
+   "sha256": "c32e34db0109cf522be24e0c2c27893a65fd5134c6b01455952fb1ac741a09b8"
+  },
+  "mr_clean_t2.wav": {
+   "seconds": 4.54,
+   "sha256": "4d604a05cb3a829dafb88acb5686e7d0bd14e3e868e57f732eb37abe84825fff"
+  },
+  "mr_noisy_noise.wav": {
+   "seconds": 20.0,
+   "sha256": "8a0045ba799947a182304c8596e49b8c08219a5f742940b8dbebb4685a566efa"
+  },
+  "mr_out_of_scope_t1.wav": {
+   "seconds": 3.19,
+   "sha256": "28104963bec0baf66162aa8e6d47be21367493fa34f415f3d54ed254571471eb"
+  }
+ }
+}
